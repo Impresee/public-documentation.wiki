@@ -5,14 +5,14 @@ Una vez creado el archivo XML con los productos disponibles, se debe subir al se
 Un archivo XML se puede enviar al servidor por la línea de comandos con la siguiente instrucción:
 
 ```sh
-curl -X PUT --data-binary @catalog.xml [URL_CATALOGO]
+curl -X PUT --data-binary @catalog.xml [URL_ACTUALIZACION]
 ```
 
 Opcionalmente, se puede enviar el archivo XML en formato comprimido con alguna de las siguientes instrucciones:
 
 ```sh
-curl -X PUT -H "Content-Encoding: gzip" --data-binary @catalog.xml.gz [URL_CATALOGO]
-curl -X PUT -H "Content-Encoding: bzip2" --data-binary @catalog.xml.bz2 [URL_CATALOGO]
+curl -X PUT -H "Content-Encoding: gzip" --data-binary @catalog.xml.gz [URL_ACTUALIZACION]
+curl -X PUT -H "Content-Encoding: bzip2" --data-binary @catalog.xml.bz2 [URL_ACTUALIZACION]
 ```
 
 Cuando el servidor Impresee recibe un archivo de catálogo, se realizan las siguientes acciones:
