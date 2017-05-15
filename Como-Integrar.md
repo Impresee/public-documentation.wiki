@@ -2,10 +2,10 @@
 
 Para utilizar el servicio de búsqueda de Impresee se necesitan dos tareas:
 
- * Definir el catálogo de productos
- * Integrar la búsqueda visual en el sitio web o aplicación móvil
+ 1. Definir el catálogo de productos
+ 2. Integrar la búsqueda visual en el sitio web o aplicación móvil
 
-## 1) Catálogo de productos
+## 1. Definir el catálogo de productos
 
 El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML con la siguiente estructura [XML Schema ImpreseeCatalog10.xsd] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.xsd)
 
@@ -30,7 +30,7 @@ Este archivo archivo XML contiene la información de todos los productos, catego
 </catalog>
 ```
 
-El elemento ``<products>`` contiene una ficha de cada producto. Una posible ficha de producto es la siguiente:
+El elemento ``<products>`` contiene una ficha para cada producto disponible. Una posible ficha de producto es la siguiente:
 
 ```
   <product code="sku_1" url="http://url-del-producto">
@@ -52,7 +52,6 @@ El elemento ``<products>`` contiene una ficha de cada producto. Una posible fich
 El codigo de producto es obligatorio y debe ser único dentro del catálogo (puede ser un sku o cualquier otro ID).
 
 Se debe incluir al menos una imagen por producto para que funcione la búsqueda por foto o sketch. Los textos son necesarios sólo si usarán nuestro buscador por texto. Los atributos "ref_code" hacen referencia a un código de categoria, texto o imagen que debe ser declarado en la seccion <types>.
-
 
 Un catalogo de ejemplo que cumple con el schema.
 
