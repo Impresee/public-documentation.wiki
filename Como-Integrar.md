@@ -93,22 +93,32 @@ Dependiendo del tamaño del catálogo, la actualización del catálogo puede dem
 
 # 2) Integración con sitio web o aplicación móvil
 
-Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo desde el usuario. En un sitio web esto puede ser un upload de archivo (ver tag `<input type="file">` de HTML) o un dibujo de usuario (ver tag `<canvas>` de HTML), o en una aplicación móvil se puede usar la componente correspondiente. Un dibujo vectorial debe ser convertido a imagen formato `.jpg` o `.png`.
+Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo desde el usuario. Esto se puede realizar En un sitio web esto puede ser mediante:
+
+ * Tag `<input type="file">` de HTML. Mediante JavaScript se puede recuperar los bytes de la imagen seleccionada para crear el mensaje de búsqueda.
+ * Tag `<canvas>` de HTML un dibujo de usuario. Mediante JavaScript se puede obtener una imagen con el dibujo del usuario.
+ * Componente UIImagePickerController en iOS, para obtener fotos de la cámara o de la biblioteca.
+ * Intent ACTION_PICK en Android, para obtener fotos de la cámara o de la biblioteca.
+
+Notar que los dibujos deben ser convertidos a imagen formato `.jpg` o `.png`.
 
 Una vez obtenida la imagen y deben generar el siguiente mensaje JSON:
 
 ```json
 {
-  "impresee_application_uuid": "abc-abc-123",  /* EL ID PUBLICO DEL CATALOGO */
-  "search_file_filename": "imagen.jpg",        /* NOMBRE DE IMAGEN (cualquier nombre de archivo) */
-  "search_file_base64": "0lGODlQABAIAAAOw=="   /* LOS BYTES DE LA IMAGEN EN BASE64 */
+  "impresee_application_uuid": "abc-abc-123",
+  "search_file_filename": "imagen.jpg",
+  "search_file_base64": "0lGODlQABAIAAAOw=="
 }
 ```
 
+Donde `impresee_application_uuid` es el código de la aplicación de búsqueda. Una aplicación de búsqueda tiene configurado el catálgo de búsqueda, el tipo de búsqueda (foto o sketch), información de retorno, etc.
+
+
 ```json
 {
-  "impresee_application_uuid": "abc-abc-123",  /* EL ID PUBLICO DEL CATALOGO */
-  "search_text": "lámparas"                   /* TEXTO DE BUSQUEDA (sólo en búsquedas por texto) */
+  "impresee_application_uuid": "abc-abc-123",
+  "search_text": "lámparas"
 }
 ```
 
