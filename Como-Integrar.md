@@ -93,16 +93,25 @@ Dependiendo del tamaño del catálogo, la actualización del catálogo puede dem
 
 # 2) Integración con sitio web o aplicación móvil
 
-En el sitio web o aplicación móvil deben obtener una foto o dibujo desde el usuario (ya sea mediante un upload o usando la cámara del celular) y deben generar el siguiente mensaje JSON:
+Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo desde el usuario. En un sitio web esto puede ser un upload de archivo (ver tag `<input type="file">` de HTML) o un dibujo de usuario (ver tag `<canvas>` de HTML), o en una aplicación móvil se puede usar la componente correspondiente. Un dibujo vectorial debe ser convertido a imagen formato `.jpg` o `.png`.
+
+Una vez obtenida la imagen y deben generar el siguiente mensaje JSON:
 
 ```json
 {
-  "impresee_application_uuid": "abc-abc-123",  //EL ID DEL CATALOGO
-  "search_text": "lámparas",                   //TEXTO DE BUSQUEDA (sólo si quieren usar nuestro buscador por texto)
-  "search_file_filename": "foto.jpg",          //NOMBRE DE IMAGEN (cualquier nombre de archivo que quieran)
-  "search_file_base64": "0lGODlQABAIAAAOw==",  //LOS BYTES DE LA IMAGEN EN BASE64
+  "impresee_application_uuid": "abc-abc-123",  /* EL ID PUBLICO DEL CATALOGO */
+  "search_file_filename": "imagen.jpg",        /* NOMBRE DE IMAGEN (cualquier nombre de archivo) */
+  "search_file_base64": "0lGODlQABAIAAAOw=="   /* LOS BYTES DE LA IMAGEN EN BASE64 */
 }
 ```
+
+```json
+{
+  "impresee_application_uuid": "abc-abc-123",  /* EL ID PUBLICO DEL CATALOGO */
+  "search_text": "lámparas"                   /* TEXTO DE BUSQUEDA (sólo en búsquedas por texto) */
+}
+```
+
 
 Ese mensaje JSON se debe enviar al servicio REST que está en la URL: 
 
