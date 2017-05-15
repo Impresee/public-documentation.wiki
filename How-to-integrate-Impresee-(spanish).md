@@ -21,7 +21,7 @@ Una vez obtenida la imagen de consulta se debe utilizar la API de búsqueda para
 
 Una aplicación web de ejemplo que integra Impresee en un sitio web se puede revisar acá: 
 
-* https://api.impresee.com/ImpreseeWebSearch/f5fed9fb-8415-4e8d-bcab-898bd53ddfce
+* [Aplicación Web de Ejemplo](https://api.impresee.com/ImpreseeWebSearch/f5fed9fb-8415-4e8d-bcab-898bd53ddfce)
 
 ## API de Búsqueda
 
