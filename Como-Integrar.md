@@ -129,24 +129,25 @@ Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como es
 ```json
 {
   "status": 0,
-  "search_uid": "j2megze5api6i2gm",
-  "search_time_ms": 1492,
+  "search_uid": "e1degze5ad36i4gm",
+  "search_time_ms": 1276,
   "products": [{
       "rank": 1,
-      "code": "840617",
-      "images": [{ "code": "image1", "name": "Imagen 1", "value": "https://api.impresee.com/----/840617.jpg", "is_match": true }]
+      "code": "sku_7",
+      "images": [{ "code": "image1", "name": "Main Image", "value": "/images/sku_7/image1.jpg", "is_match": true }]
     },{
       "rank": 2,
-      "code": "840618",
-      "images": [{ "code": "image1", "name": "Imagen 1", "value": "https://api.impresee.com/----/840617.jpg", "is_match": true }]
+      "code": "sku_3",
+      "images": [{ "code": "image2", "name": "Secondary Image", "value": "/images/sku_3/image2.jpg", "is_match": true }]
     },{
       "rank": 3,
-      "code": "1061938",
-      "images": [{ "code": "image1", "name": "Imagen 1", "value": "https://api.impresee.com/----/840617.jpg", "is_match": true }]
+      "code": "sku_5",
+      "images": [{ "code": "image1", "name": "Main Image", "value": "/images/sku_5/image1.jpg", "is_match": true }]
     }]
 }
 ```
 
-Este JSON contiene los 3 productos más parecidos visualmente a la consulta (se puede configurar si quieren los 20, 100, o más productos más parecidos). La información de cada producto es la misma del XML: id de producto, textos, imágenes, etc. Con ese JSON se puede dibujar la pantalla con los resultados de la búsqueda.
+Este JSON contiene los productos más parecidos visualmente a la consulta (se puede configurar si quieren los 20, 100, o más productos más parecidos). La información de cada producto es la que fue registrada en el catálogo XML: id de producto, textos, imágenes, etc.
 
-Nosotros podemos guiarlos en cómo obtener la foto o dibujo ya sea en una página web, aplicación móvil Android o iPhone, o como dibujar alguna grilla a partir de ese JSON de resutlados.
+Con este JSON de resultado de búsquedas se debe construir la grilla de los resultados de la búsqueda a mostrar al usuario.
+
