@@ -1,25 +1,21 @@
 # Integración de Impresee
 
-Para utilizar el servicio de búsqueda de Impresee, primero de debe .
+Para utilizar el servicio de búsqueda de Impresee, primero de deben se debe definit el catálogo de productos:
 
+ 1. [Definir el catálogo de productos disponibles para buscar](How-to-create-a-catalog-(spanish)). Consiste en crear un XML con el listado de productos disponibles.
+ 2. [Enviar catálogo de productos al servidor Impresee](How-to-update-a-catalog-(spanish)). Consiste en enviar el XML mediante un servidio REST.
 
-
- 1. Definir el catálogo de productos disponibles para buscar. 
-https://github.com/Impresee/public-documentation/wiki/How-to-create-a-catalog-(spanish)
-
-
- 2. Enviar catálogo de productos al servidor Impresee
- 3. Integrar la búsqueda visual en el sitio web o aplicación móvil
-
-
-Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo desde el usuario. Esto se puede realizar En un sitio web esto puede ser mediante:
+Una vez definido el catálogo se debe integrar el buscador visual con el sitio o aplicación móvil. Para esto, primero se debe obtener una foto o dibujo desde el usuario. Esto se puede realizar mediante alguna de las siguientes técnicas:
 
  * `<input type="file">` o `<canvas>` en HTML. Mediante JavaScript se puede recuperar los bytes de la imagen seleccionada o del dibujo del usuario.
  * `UIImagePickerController` en iOS, para obtener fotos de la cámara o de la biblioteca.
  * `Intent.ACTION_PICK` en Android, para obtener fotos de la cámara o de la biblioteca.
 
-
-
-
 Notar que las imágenes o dibujos deben ser convertidos a imagen formato `.jpg` o `.png` (sin transparencia).
+
+Una vez obtenida la imagen de consulta se debe utilizar la [API de búsqueda](How-to-search-with-Impresee-(spanish)) para realizar una búsqueda visual.
+
+
+
+
 
