@@ -15,6 +15,15 @@ Notar que las imágenes o dibujos deben ser convertidos a imagen formato `.jpg` 
 
 Una vez obtenida la imagen de consulta se debe utilizar la [API de búsqueda](How-to-search-with-Impresee-(spanish)) para realizar una búsqueda visual.
 
+Una aplicación de ejemplo para ver cómo integrar Impresee en un sitio web se puede revisar acá: 
+
+* https://api.impresee.com/ImpreseeWebSearch/f5fed9fb-8415-4e8d-bcab-898bd53ddfce
+
+Se puede ver la documentación de la API de búsqueda en:
+
+ * https://api.impresee.com/ImpreseeSearch/swagger/
+
+
 
 
 
