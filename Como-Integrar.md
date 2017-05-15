@@ -49,11 +49,13 @@ El elemento ``<products>`` contiene una ficha para cada producto disponible. Una
   </product>
 ```
 
-El codigo de producto es obligatorio y debe ser único dentro del catálogo (puede ser un sku o cualquier otro ID).
+El codigo de producto es obligatorio y debe ser único dentro del catálogo (puede ser un sku o cualquier otro ID). Los atributos `ref_code=""` hacen referencia a un código de categoría, texto o imagen que debe ser declarado en la seccion `<types>`.
 
-Se debe incluir al menos una imagen por producto para que funcione la búsqueda por foto o sketch. Los textos son necesarios sólo si usarán nuestro buscador por texto. Los atributos "ref_code" hacen referencia a un código de categoria, texto o imagen que debe ser declarado en la seccion <types>.
+Para que el producto pueda ser encontrado por una búsqueda visual (foto o sketch), se debe incluir al menos un elemento `<image>`.
 
-Un catalogo de ejemplo que cumple con el schema.
+Para que el producto pueda ser encontrado por una búsqueda de texto, se debe incluir al menos un elemento `<text>`.
+
+Un catalogo de ejemplo que cumple con el schema se [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
 
 ### Actualización del Catálogo
 
