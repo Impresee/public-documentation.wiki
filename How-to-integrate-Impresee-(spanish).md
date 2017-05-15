@@ -13,16 +13,18 @@ Una vez definido el catálogo se debe integrar el buscador visual con el sitio w
 
 Notar que las imágenes o dibujos deben ser convertidos a imagen formato `.jpg` o `.png` sin transparencia.
 
-Una vez obtenida la imagen de consulta se debe utilizar la [API de búsqueda](How-to-search-with-Impresee-(spanish)) para realizar una búsqueda visual.
+Una vez obtenida la imagen de consulta se debe utilizar la API de búsqueda para realizar una búsqueda visual:
 
-## Aplicación web de Ejemplo
+ * [Cómo usar la API de búsqueda](How-to-search-with-Impresee-(spanish)).
 
-Una aplicación de ejemplo para ver cómo integrar Impresee en un sitio web se puede revisar acá: 
+## Aplicación web de ejemplo
+
+Una aplicación web de ejemplo para ver cómo integrar Impresee en un sitio web se puede revisar acá: 
 
 * https://api.impresee.com/ImpreseeWebSearch/f5fed9fb-8415-4e8d-bcab-898bd53ddfce
 
 ## API de Búsqueda
 
-Se puede nabegar la documentación detallada de la API de búsqueda en:
+Se puede navegar la documentación detallada de la API de búsqueda en:
 
  * https://api.impresee.com/ImpreseeSearch/swagger/
