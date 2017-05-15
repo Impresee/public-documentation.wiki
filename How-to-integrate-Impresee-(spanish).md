@@ -1,6 +1,6 @@
 # Integración de Impresee
 
-Para utilizar el servicio de búsqueda de Impresee, primero de deben se debe definit el catálogo de productos:
+Para utilizar el servicio de búsqueda de Impresee, primero se debe definir el catálogo de productos:
 
  1. [Definir el catálogo de productos disponibles para buscar](How-to-create-a-catalog-(spanish)). Consiste en crear un XML con el listado de productos disponibles.
  2. [Enviar catálogo de productos al servidor Impresee](How-to-update-a-catalog-(spanish)). Consiste en enviar el XML mediante un servidio REST.
