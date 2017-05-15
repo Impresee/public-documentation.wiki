@@ -80,29 +80,34 @@ curl -X PUT -H "Content-Encoding: gzip" --data-binary @catalog.xml.gz [URL_CATAL
 curl -X PUT -H "Content-Encoding: bzip2" --data-binary @catalog.xml.bz2 [URL_CATALOGO]
 ```
 
-Cuando el servidor Impresee recibe un archivo de catálogo realiza las siguientes acciones:
+Cuando el servidor Impresee recibe un archivo de catálogo, se realizan las siguientes acciones:
 
- * Valida que cumpla el XML Schema.
- * Lee los atributos `url_image=""` y descarga las imágenes que no han sido descargadas previamente.
- * Compara la información de productos en el XML contra la información en la base de datos y determina los productos a agregar, borrar y actualizar.
- * Actualiza la base de datos de productos.
- * Envía un correo informando el fin del proceso del archivo.
+ * Validar que cumpla el XML Schema.
+ * Leer los atributos `url_image=""` y descarga las imágenes que no han sido descargadas previamente.
+ * Comparar la información de productos en el XML contra la información en la base de datos y determina los productos a agregar, borrar y actualizar.
+ * Actualizar la base de datos de productos.
+ * Enviar un correo informando el fin del proceso del archivo.
 
-Dependiendo del tamaño del catálogo, la actualización del catálogo puede demorar entre unos minutos a algunas horas. Se espera que este tipo de actualización se realize una vez al día. Si necesita una actualización con mayor frecuencia, contáctenos para obtener más información sobre la API de integración.
+Dependiendo del tamaño del catálogo, la actualización del catálogo puede demorar entre unos minutos a algunas horas. Se espera que este tipo de actualización se realize *una vez al día*. Si necesita una actualización con mayor frecuencia, contáctenos para obtener más información sobre la API de integración.
 
 
 # 2) Integración con sitio web o aplicación móvil
 
 En el sitio web o aplicación móvil deben obtener una foto o dibujo desde el usuario (ya sea mediante un upload o usando la cámara del celular) y deben generar el siguiente mensaje JSON:
 
+```json
 {
   "impresee_application_uuid": "abc-abc-123",  //EL ID DEL CATALOGO
   "search_text": "lámparas",                   //TEXTO DE BUSQUEDA (sólo si quieren usar nuestro buscador por texto)
   "search_file_filename": "foto.jpg",          //NOMBRE DE IMAGEN (cualquier nombre de archivo que quieran)
   "search_file_base64": "0lGODlQABAIAAAOw==",  //LOS BYTES DE LA IMAGEN EN BASE64
 }
+```
 
-Ese mensaje JSON se debe enviar al servicio REST que está en la URL: https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products
+Ese mensaje JSON se debe enviar al servicio REST que está en la URL: 
+
+https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products
+
 Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como este:
 
 {
