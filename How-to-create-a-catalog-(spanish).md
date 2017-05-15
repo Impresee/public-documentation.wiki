@@ -1,6 +1,6 @@
 # Cómo crear un catálogo de productos
 
-El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML. Este archivo archivo XML contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. En palabras sencillas, el archivo XML contiene esta estructura:
+El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML. Este archivo archivo XML contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. El archivo XML contiene esta estructura:
 
 ```xml
 <catalog>
