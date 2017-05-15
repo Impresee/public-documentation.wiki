@@ -58,4 +58,4 @@ La estructura del archivo XML está definido en el XML Schema [ImpreseeCatalog10
 
 ## Ejemplo
 
-Un catalogo de ejemplo que cumple con el XML Schema [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
+Un catalogo de ejemplo que cumple con el XML Schema [puede descargar aquí](https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
