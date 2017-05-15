@@ -3,7 +3,7 @@
 Para utilizar el servicio de búsqueda de Impresee, primero se debe definir el catálogo de productos disponibles en la tienda:
 
  1. [Definir el catálogo de productos disponibles para buscar](How-to-create-a-catalog-(spanish)). Consiste en crear un XML con el listado de productos disponibles.
- 2. [Enviar catálogo de productos al servidor Impresee](How-to-update-a-catalog-(spanish)). Consiste en enviar el XML mediante un servidio REST.
+ 2. [Enviar catálogo de productos al servidor Impresee](How-to-update-a-catalog-(spanish)). Consiste en enviar el catálogo de productos al servidor Impresee.
 
 Una vez definido el catálogo se debe integrar el buscador visual con el sitio web o aplicación móvil. Para esto, primero se debe obtener una foto o dibujo desde el usuario mediante alguna de las siguientes técnicas:
 
@@ -19,7 +19,7 @@ Una vez obtenida la imagen de consulta se debe utilizar la API de búsqueda para
 
 ## Aplicación web de ejemplo
 
-Una aplicación web de ejemplo para ver cómo integrar Impresee en un sitio web se puede revisar acá: 
+Una aplicación web de ejemplo que integra Impresee en un sitio web se puede revisar acá: 
 
 * https://api.impresee.com/ImpreseeWebSearch/f5fed9fb-8415-4e8d-bcab-898bd53ddfce
 
