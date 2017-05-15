@@ -67,5 +67,4 @@ Este mensaje debe ser enviado al mismo servicio REST de búsqueda de proeuctos d
 
 La codificación BASE64 aumenta el tamaño en hasta un 33%. Para evitar esto, es posible comprimir el mensaje JSON y enviarlo comprimido adjuntando el header `Content-Encoding: gzip` o `Content-Encoding: bzip2` para que el servidor Impresee primero descomprima el mensaje y luego lo procese.
 
-El mensaje JSON con la respuesta de una búsqueda puede ocupar varios kilobytes. Para reducir este mensaje, es posible solicitar la compresión de la respuesta adjuntando el header `Accept-Encoding: gzip`. Notar que esto es una solicitud y el servidor Impresee dependiendo del largo de la respuesta decide si aplica la compresión o no. Si el mensaje de respuesta contiene el header `Content-Encoding: gzip` significa que el contenido fue comprimido con `gzip`.
-
+Además, el mensaje JSON con la respuesta de una búsqueda puede ocupar varios kilobytes. Para reducir este mensaje, es posible solicitar la compresión de la respuesta adjuntando el header `Accept-Encoding: gzip`. Notar que esto es una solicitud y el servidor Impresee decidirá dependiendo del largo de la respuesta si aplica la compresión o no. Cuando  el mensaje de respuesta contiene el header `Content-Encoding: gzip` significa que el contenido fue comprimido con `gzip`.
