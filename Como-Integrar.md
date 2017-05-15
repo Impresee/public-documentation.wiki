@@ -35,7 +35,7 @@ Un catalogo de ejemplo que cumple con el schema se [puede descargar aquí] (http
 
 ### Ficha de producto
 
-El elemento ``<products>`` contiene un elemento `<product>` para definir cada producto disponible. Una posible ficha de producto es la siguiente:
+El elemento ``<products>`` contiene uno o más elementos `<product>` para definir los productos disponible en el catálogo. Una posible ficha de producto es la siguiente:
 
 ```xml
   <product code="sku_1" url="http://url-del-producto">
@@ -66,10 +66,19 @@ Los atributos `ref_code=""` hacen referencia a un código de categoría, texto o
 
 ### Actualización del Catálogo
 
-Este archivo XML se envía a un servicio REST para crear o actualizar la base de datos. La primera vez se debe realizar en forma manual para crear una cuenta en el servidor y generar un ID del catálogo que se usa para hacer las búsquedas por foto o sketch.
+Una vez creado el archivo XML se debe subir al servidor Impresee mediante un servicio REST para actualizar la base de datos. 
 
-Este XML se puede enviar cada vez que se desee actualizar el catálogo (por ej. 1 vez al día con los productos activos). El servidor recibe el XML, calcula el diferencial de productos nuevos, descarga sólo esas imágenes usando el atributo "url_image" y actualiza la base de datos de productos.
+El servidor Impresee recibe el XML:
 
+ * Valida que cumpla el XML Schema.
+ * Revisa los atributos `url_image=""` y descarga las imágenes que no han sido descargadas previamente.
+ * Compara la información de productos en el XML contra la información en la base de datos para determinar los productos a agregar, borrar y actualizar.
+ * Actualiza la base de datos de productos.
+ * Envía un correo confirmando el proceso del archivo.
+
+La URL del servicio primera vez se debe realizar en forma manual para crear una cuenta en el servidor y generar un ID del catálogo que se usa para hacer las búsquedas por foto o sketch. 
+
+Este XML se puede enviar cada vez que se desee actualizar el catálogo (por ej. 1 vez al día con los productos activos).
 
 # 2) Integración con sitio web o aplicación móvil
 
