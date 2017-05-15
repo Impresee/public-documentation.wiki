@@ -95,40 +95,38 @@ Dependiendo del tamaño del catálogo, la actualización del catálogo puede dem
 
 Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo desde el usuario. Esto se puede realizar En un sitio web esto puede ser mediante:
 
- * Tag `<input type="file">` de HTML. Mediante JavaScript se puede recuperar los bytes de la imagen seleccionada para crear el mensaje de búsqueda.
- * Tag `<canvas>` de HTML un dibujo de usuario. Mediante JavaScript se puede obtener una imagen con el dibujo del usuario.
+ * `<input type="file">` o `<canvas>` en HTML. Mediante JavaScript se puede recuperar los bytes de la imagen seleccionada o del dibujo del usuario.
  * `UIImagePickerController` en iOS, para obtener fotos de la cámara o de la biblioteca.
  * `Intent.ACTION_PICK` en Android, para obtener fotos de la cámara o de la biblioteca.
 
-Notar que los dibujos deben ser convertidos a imagen formato `.jpg` o `.png`.
+Notar que las imágenes o dibujos deben ser convertidos a imagen formato `.jpg` o `.png` (sin transparencia).
 
 Una vez obtenida la imagen se deben generar el siguiente mensaje JSON:
 
 ```json
 {
-  "impresee_application_uuid": "abc-abc-123",
+  "impresee_application_uuid": "PUBLIC-UUID",
   "search_file_filename": "imagen.jpg",
-  "search_file_base64": "0lGODlQABAIAAAOw=="
+  "search_file_base64": "0lGODlQYXNkYXABAIAAAUiJRCQoSI0FAVkAACEiJBQJZAMDHBa1dAAkJCQSIPsKIXOw=="
 }
 ```
 
-Donde `impresee_application_uuid` es el código de la aplicación de búsqueda. Una aplicación de búsqueda tiene configurado el catálgo de búsqueda, el tipo de búsqueda (foto o sketch), información de retorno, etc.
+Donde `impresee_application_uuid` es el código de la aplicación de búsqueda que es creado al momento de configurar la apliciación. Una aplicación de búsqueda tiene configurado el catálgo de búsqueda, el tipo de búsqueda (foto o sketch), información de retorno, etc.
 
+Para el caso de búsqueda por texto, el mensaje sería el siguiente:
 
 ```json
 {
-  "impresee_application_uuid": "abc-abc-123",
+  "impresee_application_uuid": "PUBLIC-UUID",
   "search_text": "lámparas"
 }
 ```
 
-
-Ese mensaje JSON se debe enviar al servicio REST que está en la URL: 
-
-https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products
+Ese mensaje JSON se debe enviar al servicio REST mediante el método `POST` a la URL: `https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products`
 
 Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como este:
 
+```json
 {
   "status": 0,
   "search_uid": "j2megze5api6i2gm",
@@ -147,6 +145,7 @@ Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como es
       "images": [{ "code": "image1", "name": "Imagen 1", "value": "https://api.impresee.com/----/840617.jpg", "is_match": true }]
     }]
 }
+```
 
 Este JSON contiene los 3 productos más parecidos visualmente a la consulta (se puede configurar si quieren los 20, 100, o más productos más parecidos). La información de cada producto es la misma del XML: id de producto, textos, imágenes, etc. Con ese JSON se puede dibujar la pantalla con los resultados de la búsqueda.
 
