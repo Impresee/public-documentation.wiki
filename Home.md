@@ -1,3 +1,4 @@
 Welcome to Impresee Public Documentation.
 
-* How to integrate Impresee with my site
+* How to integrate Impresee (spanish)
+
