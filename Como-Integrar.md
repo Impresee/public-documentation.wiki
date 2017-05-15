@@ -97,12 +97,12 @@ Para realizar una búsqueda visual, primero se debe obtener una foto o dibujo de
 
  * Tag `<input type="file">` de HTML. Mediante JavaScript se puede recuperar los bytes de la imagen seleccionada para crear el mensaje de búsqueda.
  * Tag `<canvas>` de HTML un dibujo de usuario. Mediante JavaScript se puede obtener una imagen con el dibujo del usuario.
- * Componente UIImagePickerController en iOS, para obtener fotos de la cámara o de la biblioteca.
- * Intent ACTION_PICK en Android, para obtener fotos de la cámara o de la biblioteca.
+ * `UIImagePickerController` en iOS, para obtener fotos de la cámara o de la biblioteca.
+ * `Intent.ACTION_PICK` en Android, para obtener fotos de la cámara o de la biblioteca.
 
 Notar que los dibujos deben ser convertidos a imagen formato `.jpg` o `.png`.
 
-Una vez obtenida la imagen y deben generar el siguiente mensaje JSON:
+Una vez obtenida la imagen se deben generar el siguiente mensaje JSON:
 
 ```json
 {
