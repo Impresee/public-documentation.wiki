@@ -2,11 +2,10 @@
 
 Requisitos:
 
- * Debes tener definido un catálogo de el servidor Impresee y un código de Aplicación. Por ejemplo: `PUBLIC-UUID`
- * Debes obtener una imagen o dibujo del producto a buscar. Por ejemplo: `imagen.jpg`
+ * Debes tener definido el servidor Impresee un código de aplicación. Por ejemplo, `PUBLIC-UUID`. 
+ * Debes obtener una imagen o dibujo del producto a buscar en formato `.jpg` o `.png`. Por ejemplo, `imagen.jpg`.
 
-Para iniciar una búsqueda, debes 
-Una vez obtenida la imagen se deben generar el siguiente mensaje JSON:
+Para iniciar una búsqueda, debes crear el siguiente mensaje JSON:
 
 ```json
 {
@@ -16,18 +15,15 @@ Una vez obtenida la imagen se deben generar el siguiente mensaje JSON:
 }
 ```
 
-Donde `impresee_application_uuid` es el código de la aplicación de búsqueda que es creado al momento de configurar la apliciación. Una aplicación de búsqueda tiene configurado el catálgo de búsqueda, el tipo de búsqueda (foto o sketch), información de retorno, etc.
-
-Para el caso de búsqueda por texto, el mensaje sería el siguiente:
-
-```json
-{
-  "impresee_application_uuid": "PUBLIC-UUID",
-  "search_text": "lámparas"
-}
-```
+Donde `impresee_application_uuid` es el código de aplicación donde está configurada la búsqueda a realizar. Una aplicación de búsqueda tiene configurado el tipo de búsqueda (foto o sketch), el o los catálojos donde se desea buscar, la cantidad de productos a retornar, si se desea agrupar por categorías, tipo de mensaje de retorno, etc.
 
 Ese mensaje JSON se debe enviar al servicio REST mediante el método `POST` a la URL: `https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products`
+
+Por ejemplo, por línea de comandor sería:
+
+```bash
+curl -H "Content-Type: application/json" -X POST -d "{...json...}" "https://api.impresee.com/ImpreseeSearch/api/v1/rest/search/products" 
+```
 
 Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como este:
 
@@ -52,6 +48,24 @@ Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como es
 }
 ```
 
-Este JSON contiene los productos más parecidos visualmente a la consulta. La información de cada producto es la ficha del producto que fue registrada en el catálogo XML: id de producto, textos, imágenes, etc. Se configura en el servidor Impresee la cantidad de productos a retornar, el tipo de búsqueda a realizar (foto, sketch), si se desea agrupar por categorías, etc.
+Este JSON contiene los productos más parecidos visualmente a la consulta. La información mostrada parae cada producto es la ficha del producto que fue registrada en el catálogo XML: id de producto, textos, imágenes, etc. Este mensaje JSON se usar para construir la grilla con los resultados a mostrar al usuario.
 
-El mensaje JSON con el resultado de la búsqueda se debe leer para construir la grilla con los resultados de búsqueda para mostrar al usuario.
+## Búsqueda por Texto
+
+Para realizar una búsqueda por texto en el catálogo de productos, por ejemplo `lámparas de pie`, el mensaje JSON a construir sería el siguiente:
+
+```json
+{
+  "impresee_application_uuid": "PUBLIC-UUID",
+  "search_text": "lámparas de pie"
+}
+```
+
+Este mensaje debe ser enviado al mismo servicio REST de búsqueda de proeuctos descrito anteriormente y el retorno es un JSON con el mismo formato.
+
+## Compresión
+
+La codificación BASE64 aumenta el tamaño en hasta un 33%. Para evitar esto, es posible comprimir el mensaje JSON y enviarlo comprimido adjuntando el header `Content-Encoding: gzip` o `Content-Encoding: bzip2` para que el servidor Impresee primero descomprima el mensaje y luego lo procese.
+
+El mensaje JSON con la respuesta de una búsqueda puede ocupar varios kilobytes. Para reducir este mensaje, es posible solicitar la compresión de la respuesta adjuntando el header `Accept-Encoding: gzip`. Notar que esto es una solicitud y el servidor Impresee dependiendo del largo de la respuesta decide si aplica la compresión o no. Si el mensaje de respuesta contiene el header `Content-Encoding: gzip` significa que el contenido fue comprimido con `gzip`.
+
