@@ -1,11 +1,12 @@
 # Integración de Impresee
 
-Para utilizar el servicio de búsqueda de Impresee se necesitan dos tareas:
+Para utilizar el servicio de búsqueda de Impresee se necesitan tres tareas:
 
- 1. Definir el catálogo de productos
- 2. Integrar la búsqueda visual en el sitio web o aplicación móvil
+ 1. Crear un catálogo de búsqueda de productos
+ 2. Enviar catálogo de productos al servidor Impresee
+ 3. Integrar la búsqueda visual en el sitio web o aplicación móvil
 
-## 1. Definir el catálogo de productos
+## 1. Crear un catálogo de búsqueda de productos
 
 El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML con la siguiente estructura [XML Schema ImpreseeCatalog10.xsd] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.xsd)
 
@@ -64,21 +65,31 @@ El elemento `<category>` define las categorías a la que pertenece el producto. 
 
 Los atributos `ref_code=""` hacen referencia a un código de categoría, texto o imagen que debe ser declarado en la seccion `<types>`.
 
-### Actualización del Catálogo
+## 2. Enviar catálogo de productos al servidor Impresee
 
-Una vez creado el archivo XML se debe subir al servidor Impresee mediante un servicio REST para actualizar la base de datos. 
+Una vez creado el archivo XML se debe subir al servidor Impresee mediante un servicio REST para actualizar la base de datos. La URL del servicio depende del catálogo y es informado cuando es creado por primera vez. Por ejemplo, el archivo XML del catálogo se se puede actualizar por línea de comandos con la siguiente instrucción:
 
-El servidor Impresee recibe el XML:
+```sh
+curl -X PUT --data-binary @catalog.xml [URL_CATALOGO]
+```
+
+Opcionalmente, puede enviarlo el archivo XML en formato comprimido con alguna de las siguientes instrucciones:
+
+```sh
+curl -X PUT -H "Content-Encoding: gzip" --data-binary @catalog.xml.gz [URL_CATALOGO]
+curl -X PUT -H "Content-Encoding: bzip2" --data-binary @catalog.xml.bz2 [URL_CATALOGO]
+```
+
+Cuando el servidor Impresee recibe un archivo de catálogo realiza las siguientes acciones:
 
  * Valida que cumpla el XML Schema.
- * Revisa los atributos `url_image=""` y descarga las imágenes que no han sido descargadas previamente.
- * Compara la información de productos en el XML contra la información en la base de datos para determinar los productos a agregar, borrar y actualizar.
+ * Lee los atributos `url_image=""` y descarga las imágenes que no han sido descargadas previamente.
+ * Compara la información de productos en el XML contra la información en la base de datos y determina los productos a agregar, borrar y actualizar.
  * Actualiza la base de datos de productos.
- * Envía un correo confirmando el proceso del archivo.
+ * Envía un correo informando el fin del proceso del archivo.
 
-La URL del servicio primera vez se debe realizar en forma manual para crear una cuenta en el servidor y generar un ID del catálogo que se usa para hacer las búsquedas por foto o sketch. 
+Dependiendo del tamaño del catálogo, la actualización del catálogo puede demorar entre unos minutos a algunas horas. Se espera que este tipo de actualización se realize una vez al día. Si necesita una actualización con mayor frecuencia, contáctenos para obtener más información sobre la API de integración.
 
-Este XML se puede enviar cada vez que se desee actualizar el catálogo (por ej. 1 vez al día con los productos activos).
 
 # 2) Integración con sitio web o aplicación móvil
 
