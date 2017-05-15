@@ -147,7 +147,7 @@ Ese servicio recibe la consulta, realiza la búsqueda y responde un JSON como es
 }
 ```
 
-Este JSON contiene los productos más parecidos visualmente a la consulta (se puede configurar si quieren los 20, 100, o más productos más parecidos). La información de cada producto es la que fue registrada en el catálogo XML: id de producto, textos, imágenes, etc.
+Este JSON contiene los productos más parecidos visualmente a la consulta. La información de cada producto es la ficha del producto que fue registrada en el catálogo XML: id de producto, textos, imágenes, etc. Se configura en el servidor Impresee la cantidad de productos a retornar, el tipo de búsqueda a realizar (foto, sketch), si se desea agrupar por categorías, etc.
 
-Con este JSON de resultado de búsquedas se debe construir la grilla de los resultados de la búsqueda a mostrar al usuario.
+El mensaje JSON con el resultado de la búsqueda se debe leer para construir la grilla con los resultados de búsqueda para mostrar al usuario.
 
