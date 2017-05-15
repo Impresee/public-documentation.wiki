@@ -23,10 +23,7 @@ Este archivo archivo XML contiene la información de todos los productos, catego
 </catalog>
 ```
 
-
-Un catalogo de ejemplo que cumple con el schema se [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
-
-### Ficha de producto
+## Ficha de producto
 
 El elemento ``<products>`` contiene uno o más elementos `<product>` para definir los productos disponible en el catálogo. Una posible ficha de producto es la siguiente:
 
@@ -56,3 +53,8 @@ El elemento `<text>` define los textos del producto. Estos textos son utilizados
 El elemento `<category>` define las categorías a la que pertenece el producto. Se debe incluir al menos una categoría para que se puedan agrupar resultados de búsqueda por categoría.
 
 Los atributos `ref_code=""` hacen referencia a un código de categoría, texto o imagen que debe ser declarado en la seccion `<types>`.
+
+## Ejemplo
+
+Un catalogo de ejemplo que cumple con el schema se [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
+
