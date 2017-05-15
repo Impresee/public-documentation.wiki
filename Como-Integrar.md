@@ -11,7 +11,7 @@ El conjunto de productos para realizar la búsqueda se define por medio de un ar
 
 Este archivo archivo XML contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. En palabras sencillas, el archivo XML contiene esta estructura:
 
-```
+```xml
 <catalog>
   <products>
       ...fichas de productos (código, url, categorías, textos e imágenes)...
@@ -32,7 +32,7 @@ Este archivo archivo XML contiene la información de todos los productos, catego
 
 El elemento ``<products>`` contiene una ficha para cada producto disponible. Una posible ficha de producto es la siguiente:
 
-```
+```xml
   <product code="sku_1" url="http://url-del-producto">
     <categories>
       <category ref_code="categoriaA"/>
