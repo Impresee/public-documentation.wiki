@@ -1,8 +1,6 @@
 # Cómo crear un catálogo de productos
 
-El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML con la siguiente estructura [XML Schema ImpreseeCatalog10.xsd] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.xsd)
-
-Este archivo archivo XML contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. En palabras sencillas, el archivo XML contiene esta estructura:
+El conjunto de productos para realizar la búsqueda se define por medio de un archivo XML. Este archivo archivo XML contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. En palabras sencillas, el archivo XML contiene esta estructura:
 
 ```xml
 <catalog>
@@ -54,7 +52,10 @@ El elemento `<category>` define las categorías a la que pertenece el producto. 
 
 Los atributos `ref_code=""` hacen referencia a un código de categoría, texto o imagen que debe ser declarado en la seccion `<types>`.
 
+## XML Schema
+
+La estructura del archivo XML está definido en el XML Schema [ImpreseeCatalog10.xsd](https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.xsd)
+
 ## Ejemplo
 
-Un catalogo de ejemplo que cumple con el schema se [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
-
+Un catalogo de ejemplo que cumple con el XML Schema [puede descargar aquí] (https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
