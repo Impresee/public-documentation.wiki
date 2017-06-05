@@ -75,8 +75,8 @@ Para reducir el tiempo de envío, se debe comprimir en el cliente el mensaje JSO
 
 El mensaje JSON con el resultado de una búsqueda puede ocupar varios kilobytes.
 
-Para reducir el tiempo de descarga, al iniciar una búsqueda se debe adjuntar el header `Accept-Encoding: gzip` para solicitar al servidor Impresee comprimir la respuesta. Notar que esto es una solicitud y que el servidor decidirá si efectivamente utilizará compresión o no (el servidor puede decidir no usar compresión cuando la respuesta sea muy corta).
+Para reducir el tiempo de descarga, al iniciar una búsqueda se debe adjuntar el header `Accept-Encoding: gzip` para solicitar al servidor Impresee comprimir la respuesta. Notar que esto es una solicitud y que el servidor puede decidir no usar compresión cuando la respuesta sea muy corta.
 
-Cuando el mensaje de respuesta efectivamente haya sido comprimido, la respuesta contendrá el header `Content-Encoding: gzip` señalando que el retorno es un JSON comprimido con `gzip`. En caso contrario, no se incluirá el header y la respuesta será el contenido del JSON sin comprimir.
+Cuando el mensaje de respuesta efectivamente haya sido comprimido, la respuesta contendrá el header `Content-Encoding: gzip` señalando que el retorno es un JSON comprimido con `gzip`. El cliente debe verificar la presencia de ese header, si está presente debe descomprimir la respuesta, en caso contrario la respuesta será el contenido del JSON sin comprimir.
 
 **Comprimir el mensaje de respuesta es crítico para lograr buenos tiempos de respuesta**.
