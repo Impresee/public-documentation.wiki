@@ -63,10 +63,20 @@ Para realizar una búsqueda por texto en el catálogo de productos, por ejemplo 
 
 Este mensaje debe ser enviado al mismo servicio REST de búsqueda de proeuctos descrito anteriormente y el retorno es un JSON con el mismo formato.
 
-## Compresión
+## Compresión del upload
 
-La codificación BASE64 aumenta el tamaño en hasta un 33%. Para evitar esto, es posible comprimir el mensaje JSON y enviarlo comprimido adjuntando el header `Content-Encoding: gzip` o `Content-Encoding: bzip2` para que el servidor Impresee primero descomprima el mensaje y luego lo procese.
+La codificación BASE64 aumenta el tamaño de un archivo en hasta un 33%.
 
-Además, el mensaje JSON con la respuesta de una búsqueda puede ocupar varios kilobytes. Para reducir este mensaje, es posible solicitar la compresión de la respuesta adjuntando el header `Accept-Encoding: gzip`. Notar que esto es una solicitud y el servidor Impresee decidirá dependiendo del largo de la respuesta si aplica la compresión o no. Cuando  el mensaje de respuesta contiene el header `Content-Encoding: gzip` significa que el contenido fue comprimido con `gzip`.
+Para reducir el tiempo de envío, se debe comprimir en el cliente el mensaje JSON usando el algoritmo `gzip`. Luego, el mensaje comprimido se debe enviar adjuntando el header `Content-Encoding: gzip`, para que el servidor Impresee descomprima el mensaje y luego lo procese.
 
-Notar que **realizar compresión del mensaje de búsqueda y de la respuesta es crítico para lograr buenos tiempos de respuesta** para la busqueda de productos.
+**Comprimir el mensaje de búsqueda es crítico para lograr buenos tiempos de respuesta**.
+
+## Compresión de la respuesta
+
+El mensaje JSON con el resultado de una búsqueda puede ocupar varios kilobytes.
+
+Para reducir el tiempo de descarga, al iniciar una búsqueda se debe adjuntar el header `Accept-Encoding: gzip` para solicitar al servidor comprimir la respuesta. Notar que esto es una solicitud y que el servidor Impresee decidirá si efectivamente utilizará compresión o no, dependiendo del largo de la respuesta.
+
+Cuando el mensaje de respuesta efectivamente sea comprimido, la respuesta contendrá el header `Content-Encoding: gzip` señalando que el retorno es un JSON comprimido con `gzip`. En caso contrario, no se incluirá el header y la respuesta será el contenido del JSON sin comprimir.
+
+**Comprimir el mensaje de respuesta es crítico para lograr buenos tiempos de respuesta**.
