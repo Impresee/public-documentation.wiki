@@ -57,7 +57,7 @@ Para realizar una búsqueda por texto en el catálogo de productos, por ejemplo 
 ```json
 {
   "impresee_application_uuid": "PUBLIC-UUID",
-  "search_text": "lámparas de pie"
+  "search_text": "lámpara de pie"
 }
 ```
 
