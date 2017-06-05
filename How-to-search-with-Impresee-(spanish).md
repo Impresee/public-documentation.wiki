@@ -63,7 +63,7 @@ Para realizar una búsqueda por texto en el catálogo de productos, por ejemplo 
 
 Este mensaje debe ser enviado al mismo servicio REST de búsqueda de proeuctos descrito anteriormente y el retorno es un JSON con el mismo formato.
 
-## Compresión del upload
+## Compresión del envío
 
 La codificación BASE64 aumenta el tamaño de un archivo en hasta un 33%.
 
