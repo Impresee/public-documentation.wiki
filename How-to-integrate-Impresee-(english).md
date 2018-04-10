@@ -27,6 +27,20 @@ Note that **compressing the search message is critical for obtaining good upload
 
 
 ## Image Recommendations
+To obtain both good search results and good upload times, there are two considerations that need to be taken:
+1. Size and quality of the image: Big images with high quality tend to have large filesizes (we are talking about megabytes). Uploading images of these characteristics can take too long, without bringing any advantage in terms of the quality of the search results.\
+We recommend resizing the image and changing its quality before encoding it to base64. The recommended values are:
+* Longest side of 480 pixels.
+* Quality of 75%.
+
+This should result in a filesize close to `50KB.`
+
+2. The object in the query image must be centered: To obtain good search results the object that is being looked for must be in the center of the image. For a reference see Figure 2. 
+![Corrent and incorrect inputs](https://raw.githubusercontent.com/Impresee/public-documentation/master/img/cropped_image.jpg)
+
+_Figure 2: Representation of how an incorrect and correct input looks like_
+
+Note that this means that images should be **cropped** before searching, so that they mostly consider the object of interest.
 
 ## Response
 
@@ -50,11 +64,11 @@ Once the server has finished performing the search process it will return a `JSO
     * `is_match`: true if this image is the one that matched the query. False otherwise.
 
 
-Figure 2 shows an example of a search result. Now, note that  the size of this kind of `JSON` can be around 50KB. To reduce the time it takes the client to download the response, Impresee servers support sending a compressed `JSON` as a response. To ask the server to send a compressed response the following must be done:
+Figure 3 shows an example of a search result. Now, note that  the size of this kind of `JSON` can be around 50KB. To reduce the time it takes the client to download the response, Impresee servers support sending a compressed `JSON` as a response. To ask the server to send a compressed response the following must be done:
 1. Ask the server to compress the search result by adding an `Accept-Encoding: gzip` header to the search request. Note that the server may decide not to compress the `JSON` if it is too small.
 2. Receive the response from the server and verify it it contains a 
 `Content-Encoding: gzip` header. If it does it means that the body has been compressed using the `GZip` algorithm.
 3. Decompress the body and parse the `JSON`.
 
-
-
+![JSON obtained after performing a search](https://raw.githubusercontent.com/Impresee/public-documentation/master/image-response.png)
+_Figure 3: JSON obtained after performing a search_
