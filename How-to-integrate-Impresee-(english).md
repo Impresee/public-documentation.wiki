@@ -19,7 +19,7 @@ Figure 1 shows an example of this JSON.
 
 _Figure 1: Impresee search request body_
 
-To reduce the size of the request’s body, Impresee servers supports requests with compressed bodies, this is the recommended….. A client notifies an Impresee server that he is sending a compressed `JSON` by performing the following steps:
+To reduce the size of the request’s body, Impresee servers supports requests with compressed bodies (we highly recommend using the supported compression). A client notifies an Impresee server that he is sending a compressed `JSON` by performing the following steps:
 1. Compress the `JSON` by using the `GZip` algorithm.
 2. Add the `Content-Encoding: gzip` header to the request. By doing this the server will decompress the body of the request before processing it.
 
