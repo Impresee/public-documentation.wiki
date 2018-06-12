@@ -26,4 +26,4 @@ Los distintos valores deben estar especificados entre ***'' "*** separados entre
 
 ## Ejemplo
 
-Un catálogo de ejemplo que cumple con el CSV Schema [puede descargar aquí](https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.xml)
+Un catálogo de ejemplo que cumple con el CSV Schema [puede descargar aquí](https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.csv)
