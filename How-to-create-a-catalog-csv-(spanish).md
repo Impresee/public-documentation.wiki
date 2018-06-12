@@ -8,7 +8,7 @@ Cada fila del documento contendrá la información de un producto determinado, l
 | ----|--------|-----|----------|---------------|----------|-------------|
 
 
-Los distintos valores deben estar especificados entre ***'' "*** separados entre si por una coma ("**,**") siendo los valores encerrados entre **[]** opcionales al momento de especificar la información de los productos. En caso de existir un valor opcional no especificado este debe ser dejado en blanco (ejemplo: "valor ,, valor") siempre respetando el orden de las columnas mencionado anteriormente.
+Los distintos valores deben estar especificados entre ***'' "*** separados entre si por una coma ("**,**") siendo los valores encerrados entre **[ ]** opcionales al momento de especificar la información de los productos. En caso de existir un valor opcional no especificado este debe ser dejado en blanco (ejemplo: "valor ,, valor") siempre respetando el orden de las columnas mencionado anteriormente.
 
 * El atributo `Id` define el código de producto y debe ser único dentro del catálogo. Puede ser un SKU o cualquier otro ID. 
 
