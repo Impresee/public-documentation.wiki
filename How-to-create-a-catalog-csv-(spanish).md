@@ -2,13 +2,14 @@
 
 El conjunto de productos para realizar la búsqueda se puede definir mediante un archivo CSV. Este archivo contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. El archivo CSV posee la siguiente estructura:
 
-Cada fila del documento contendrá la información de un producto determinado, la cual de debe ser especificada en el siguiente orden: 
 
 | Id  | Título | Url| UrlImagen | [Descripción] | [Precio] | [Categoría] |
 | ----|--------|-----|----------|---------------|----------|-------------|
 
 
-Los distintos valores deben estar especificados entre ***'' "*** separados entre si por una coma ("**,**") siendo los valores encerrados entre **[ ]** opcionales al momento de especificar la información de los productos. En caso de existir un valor opcional no especificado este debe ser dejado en blanco (ejemplo: "valor ,, valor") siempre respetando el orden de las columnas mencionado anteriormente.
+Cada fila del documento contendrá la información de un producto determinado.
+
+Los distintos valores deben estar especificados entre comillas dobles ***('' ")*** separados entre si por una coma ("**,**") siendo los campos encerrados entre **[ ]** opcionales al momento de especificar la información de los productos. En caso de existir un valor opcional no especificado este debe ser dejado en blanco (ejemplo: "valor ,, valor") siempre respetando el orden de las columnas mencionado anteriormente.
 
 * El atributo `Id` define el código de producto y debe ser único dentro del catálogo. Puede ser un SKU o cualquier otro ID. 
 
