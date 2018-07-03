@@ -31,7 +31,7 @@ Los distintos valores deben estar especificados entre comillas dobles ***('' ")*
 
 * El atributo `Categoría` define la categoría a la que pertenece el producto. Se debe incluir al menos una categoría para que se puedan agrupar resultados de búsqueda por categoría.
 
-##Observaciones
+## Observaciones
 
 * No se debe introducir una primera fila como encabezado con la categoría de los datos.
 * Si el texto de algún atributo contiene una coma (,) este debe estar entre comillas dobles por obligación.
