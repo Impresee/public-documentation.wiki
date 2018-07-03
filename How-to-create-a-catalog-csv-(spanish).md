@@ -31,6 +31,13 @@ Los distintos valores deben estar especificados entre comillas dobles ***('' ")*
 
 * El atributo `Categoría` define la categoría a la que pertenece el producto. Se debe incluir al menos una categoría para que se puedan agrupar resultados de búsqueda por categoría.
 
+##Observaciones
+
+* No se debe introducir una primera fila como encabezado con la categoría de los datos.
+* Si el texto de algún atributo contiene una coma (,) este debe estar entre comillas dobles por obligación.
+* Si el texto contiene algún carácter especial (saltos de linea, comillas dobles dentro de los textos, entre otros), estos deben encontrarse escapados de la manera correspondiente.
+
+
 ## Ejemplo
 
 Un catálogo de ejemplo se [puede descargar aquí](https://github.com/Impresee/public-documentation/blob/master/ImpreseeCatalog10.Example.csv)
