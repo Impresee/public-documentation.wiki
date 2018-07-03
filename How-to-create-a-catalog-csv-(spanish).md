@@ -7,7 +7,13 @@ El conjunto de productos para realizar la búsqueda se puede definir mediante un
 | ----|--------|-----|----------|---------------|----------|-------------|
 
 
-Cada fila del documento contendrá la información de un producto determinado.
+Cada fila del documento contendrá la información de un producto determinado como se puede ver en el siguiente ejemplo : 
+
+```csv
+"sku_1", "PRODUCT 1", "https://my-online-store.com/products/sku_1", "https://my-online-store.com/images/sku_1/image1.jpg", "Product 1 description", "9990", "Category 1"
+"sku_2", "PRODUCT 2", "https://my-online-store.com/products/sku_2", "https://my-online-store.com/images/sku_2/image1.jpg", "Product 2 description", "200", "Category 2"
+```
+
 
 Los distintos valores deben estar especificados entre comillas dobles ***('' ")*** separados entre si por una coma ("**,**") siendo los campos encerrados entre **[ ]** opcionales al momento de especificar la información de los productos. En caso de existir un valor opcional no especificado este debe ser dejado en blanco (ejemplo: "valor ,, valor") siempre respetando el orden de las columnas mencionado anteriormente.
 
