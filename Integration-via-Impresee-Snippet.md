@@ -70,3 +70,30 @@ The `setup` variable accepts extra optional properties, these are options that c
 | `searching`             | Javascript function to call when the search is triggered. By default it displays a spinner on the screen.                                                                                                                                                                                                                                         | function                              | Impresee’s spinner is used by default                  |
 | `searchEnd`             | Javascript function that will be called when the search is resolved.                                                                                                                                                                                                                                                                              | function                              | null                                                   |
 | `buttonClass`           | Class of the buttons that appear on the modal. This class will replace any pre-existent class.                                                                                                                                                                                                                                                    | string                                | null                                                   |
+
+
+Impresee's snippet includes a modal window, that allows end-user to pick and crop images, and to sketch. These window alongside some buttons, include some texts which may be personalized by creating a javascript file and including it before the snippet
+
+```
+<script type="text/javascript" src="texts.js"></script>
+```
+
+In order to work, this javascript file must contain some variables, which will define the texts to be places in the different parts of the modal and in the buttons:
+
+```
+var impreseeTitleSketch         = "Draw what you want" // Title of the modal window when in sketch mode
+var impreseeTitlePhoto          = "Search by photo"    // Title of the modal window when in image-crop mode
+var impreseeTitleResults        = "Search results"     // Title of the modal window (or of the DOM element) when displaying the search results
+var impreseeSearchButton        = "Search"             // Title of the modal window when in sketch mode
+var impreseeChangePictureButton = "Change image"       // Change image button text, available in crop-image mode
+var impreseeCropAndSearchButton = "Crop and search"    // Crop and search button text, available in crop-image mode
+var impreseeEraseButton         = "Erase"              // Clear screen button text, available in sketch mode
+var impreseeExitButton          = "Close"              // Close modal/DOM element button text
+var impreseeReadMoreButton      = "Read more"          // Go to product details button, available when displaying the search results
+var impreseeYourSearchText      = "Your search was performed with this image:"  // Title of the modal/DOM element when displaying the search results
+var impreseeSearchAgain         = "Search again"       // Search again section title, available when displaying the search results
+var impreseeWithSketchButton    = "By sketch"          // Search again by sketch button text, available when displaying the search results
+var impreseeWithPhotoButton     = "By photo"           // Search again by picture button text, available when displaying the search results
+var impreseeSearching           = "Searching"          // Title of the modal when triggering a search
+var impreseeYouCan              = "You can crop the image with"  // Instruction that appear below the title in a modal in a crop-image mode
+```
