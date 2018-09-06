@@ -1,4 +1,4 @@
-Impresee’s snippet is a short piece of code written in _Javascript_ that has all the necessary to integrate an e-commerce site with Impresee’s search services. The functionalities it includes are the following:
+The Impresee snippet is a short piece of code written in _Javascript_ that has all the necessary to integrate an e-commerce site with Impresee’s search services. The functionalities it includes are the following:
 * A drawing canvas
 * Option to upload images from the filesystem or directly from a camera
 * A modal window that displays the uploaded image, which allows cropping the picture
