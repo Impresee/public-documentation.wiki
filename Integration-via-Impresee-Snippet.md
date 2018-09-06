@@ -97,3 +97,5 @@ var impreseeWithPhotoButton     = "By photo"           // Search again by pictur
 var impreseeSearching           = "Searching"          // Title of the modal when triggering a search
 var impreseeYouCan              = "You can crop the image with"  // Instruction that appear below the title in a modal in a crop-image mode
 ```
+
+For any doubt or question, please contact support@impresee.com
