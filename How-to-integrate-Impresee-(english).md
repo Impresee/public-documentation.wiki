@@ -13,11 +13,15 @@ The body of this request is a `JSON` with two parameters:
 1. `search_file_filename`: Name of the query image. This filename is used when storing the query image in Impresee's servers.
 2. `search_file_base64`: Query image encoded in base64 format.
 
-Figure 1 shows an example of this JSON.
+An example of this JSON can be seen below
 
-![Impresee search request body](https://raw.githubusercontent.com/Impresee/public-documentation/master/image_request.png)
-
-_Figure 1: Impresee search request body_
+```
+{
+    "search_file_filename": "query.jpg",
+    "search_file_base64":
+"/9j/4AAQSkZJRgABAQAAAwADAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAAB/AAAAMgAAAH8AAAAyAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAAGgAwAEAAAAAQAAAAEAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAAEAAQMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/3QAEAAH/2gAMAwEAAhEDEQA/AOMooooA/9k=" 
+}
+```
 
 To reduce the size of the request’s body, Impresee servers supports requests with compressed bodies (we highly recommend using the supported compression). A client notifies an Impresee server that he is sending a compressed `JSON` by performing the following steps:
 1. Compress the `JSON` by using the `GZip` algorithm.
@@ -35,10 +39,10 @@ We recommend resizing the image and changing its quality before encoding it to b
 
 This should result in a filesize close to `50KB.`
 
-2. The object in the query image must be centered: To obtain good search results the object that is being looked for must be in the center of the image. For a reference see Figure 2. 
+2. The object in the query image must be centered: To obtain good search results the object that is being looked for must be in the center of the image. For a reference see Figure 1. 
 ![Corrent and incorrect inputs](https://raw.githubusercontent.com/Impresee/public-documentation/master/img/cropped_image.jpg)
 
-_Figure 2: Representation of how an incorrect and correct input looks like_
+_Figure 1: Representation of how an incorrect and correct input looks like_
 
 Note that this means that images should be **cropped** before searching, so that they mostly consider the object of interest.
 
@@ -70,5 +74,43 @@ Figure 3 shows an example of a search result. Now, note that  the size of this k
 `Content-Encoding: gzip` header. If it does it means that the body has been compressed using the `GZip` algorithm.
 3. Decompress the body and parse the `JSON`.
 
-![JSON obtained after performing a search](https://raw.githubusercontent.com/Impresee/public-documentation/master/image-response.png)
-_Figure 3: JSON obtained after performing a search_
+```
+{
+    "status":0,"error_message":"",
+    "search_uid":"jlqqxhelapnvi3d0",
+    "application_uuid":"30ed69f4-d55c-43cb-bd9e-eeee621b09d3",
+    "search_time_ms":1370,
+    "search_type":"Image",
+    "server_url":"https:\/\/api.impresee.com",
+    "query_url":"\/MediaServer\/q\/jlqqxhelapnvi3d0\/q.jpg",
+    "products":[
+        {
+            "rank":1,
+            "catalog":"ASOS",
+            "code":"1110104",
+            "url":"http:\/\/us.asos.com\/vesper\/vesper-two-in-one-printed-pencil-dress\/prd\/8365378",
+            "images":[
+                {
+                    "code":"image1",
+                    "name":"Imagen 1",
+                    "value":"\/MediaServer\/t\/CRANBERRY_CHIC\/ASOS\/_jpg_\/images.asos-media.com\/products\/vesper-two-in-one-printed-pencil-dress\/8365378-1-black__XXL_.jpg.jpg",
+                    "is_match":true
+                }
+            ]
+        },
+        {
+            "rank":2,
+            "catalog":"ASOS",
+            "code":"1260018",
+            "url":"http:\/\/us.asos.com\/glamorous\/glamorous-black-studded-skinny-western-belt\/prd\/9590812",
+            "images":[
+                {
+                    "code":"image1",
+                    "name":"Imagen 1",
+                    "value":"\/MediaServer\/t\/CRANBERRY_CHIC\/ASOS\/_jpg_\/images.asos-media.com\/products\/glamorous-black-studded-skinny-western-belt\/9590812-1-black__XXL_.jpg.jpg",
+                    "is_match":true
+                }
+            ]
+        }
+}
+```
