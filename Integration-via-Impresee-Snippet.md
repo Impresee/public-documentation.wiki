@@ -34,4 +34,19 @@ An example of how the snippet would look like is shown below:
 `setup` is a javascript object variable that contains Impresee’s configuration. The properties of this object indicate what kind of search services will be enabled and how the results of the searches will be displayed. 
 To enable the search-by-picture service you must include a `photo` property in the `setup` object. The value of the `photo` property must be an array with two values (see the example above): the first one is the class of the `html` element that will trigger the search-by-picture search by asking the end-user to upload a picture. The second value is an `Impresee application id` which will be assigned to you after you make your catalog of products available to us.
 To enable the search-by-sketch service you must include a `sketch` property in the `setup` object. Its associated value follows the same structure as the one for the `photo` property.
-The minimum configuration required to make the snippet work is that of the search by photo and/or sketch.  For example:
+
+For example, suppose that you have to buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
+
+```
+<img class="impreseePhoto" src="img/Foto.svg"/>
+<img class="impreseeSketch" src="img/Sketch.svg"/>
+```
+
+What you have to do is create the setup object and add both a `photo` and a `sketch` properties, as shown below
+
+```
+var setup      = {
+                      photo : ["impreseePhoto","photo app-uuid"],
+                      sketch: ["impreseeSketch","sketch app-uuid"]
+                  }
+```
