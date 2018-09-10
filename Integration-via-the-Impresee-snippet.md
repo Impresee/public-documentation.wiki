@@ -35,7 +35,7 @@ An example of how the snippet would look like is shown below:
 To enable the search-by-picture service you must include a `photo` property in the `setup` object. The value of the `photo` property must be an array with two values (see the example above): the first one is the class of the `html` element that will trigger the search-by-picture search by asking the end-user to upload a picture. The second value is an `Impresee application id` which will be assigned to you after you make your catalog of products available to us.
 To enable the search-by-sketch service you must include a `sketch` property in the `setup` object. Its associated value follows the same structure as the one for the `photo` property.
 
-For example, suppose that you have to buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
+For example, suppose that you have two buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
 
 ```
 <img class="impreseePhoto" src="img/Foto.svg"/>
