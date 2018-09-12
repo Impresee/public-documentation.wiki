@@ -72,7 +72,7 @@ The `setup` variable accepts extra optional properties, these are options that c
 | `buttonClass`           | Class of the buttons that appear on the modal. This class will replace any pre-existent class.                                                                                                                                                                                                                                                    | string                                | null                                                   |
 
 
-Impresee's snippet includes a modal window, that allows end-user to pick and crop images, and to sketch. These window alongside some buttons, include some texts which may be personalized by creating a javascript file and including it before the snippet
+Impresee's snippet includes a modal window, that allows end-user to pick and crop images, and to sketch. This window alongside some buttons, include some texts which may be personalized by creating a javascript file and including it before the snippet
 
 ```
 <script type="text/javascript" src="texts.js"></script>
