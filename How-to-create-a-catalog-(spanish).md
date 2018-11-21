@@ -42,7 +42,7 @@ El elemento ``<products>`` contiene uno o más elementos `<product>` para defini
   </product>
 ```
 
-El atributo `code=""` define el código de producto. Es obligatorio y debe ser único dentro del catálogo. Puede ser un SKU o cualquier otro ID. 
+El atributo `code=""` define el código de producto. Es obligatorio y debe ser único dentro del catálogo. Puede ser un SKU o cualquier otro ID. El atributo `url=""` es la URL a la página del e-commerce con el detalle del producto.
 
 El elemento `<image>` define las imágenes del producto. Se debe incluir al menos una imagen para que el producto pueda ser encontrado por una búsqueda visual (foto o sketch). El atributo `url_image=""` debe ser la URL pública que el servidor de Impresee utilizará para descargar la imagen (si es que no se ha descargado previamente).
 
