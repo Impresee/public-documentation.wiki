@@ -17,8 +17,8 @@ An example of how the snippet would look like is shown below:
 <!-- Impresee code-->
 <script type="text/javascript">
     var setup = {
-        photo: ["impreseePhoto", "63123e73a-c570-4038-8f14-c85ccbb3cbfa"],
-        sketch: ["impreseeSketch", "9d43284ca-227e-4ad4-9984-1e8c50be1367"]
+        photo: ["impreseePhoto", "... [appcode for visual search] ..."],
+        sketch: ["impreseeSketch", "... [appcode for sketch search] ..."]
     }
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
