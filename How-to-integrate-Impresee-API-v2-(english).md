@@ -5,7 +5,7 @@
 ## Request
 Impresee's image based search service is a `REST` service that takes an Impresee application `UUID` and a query image to search inside a one or more catalogs. The service is call by performing a `POST` request to: 
 
-`https://api.impresee.com/ImpreseeSearch/api/v2/search/products/<impresee application UUID>`
+`https://api.impresee.com/ImpreseeSearch/api/v2/search/products/<your impresee application UUID>`
 <br>
 
 The body of this request is a `JSON` with two parameters:
