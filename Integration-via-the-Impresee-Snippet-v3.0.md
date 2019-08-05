@@ -109,4 +109,9 @@ The available keys for `texts` are shown below:
 | `dragAndDropMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
 ```
 
+### Hints
+
+*  The CSS class `ImpreseeHide` can be used to hide elements. One interesting detail is that when the search results are closed, our system will find all elements with this class and remove the class from them. This allows you to hide certain elements when displaying the results. This can be useful when using the `container` option. 
+* If you decide to use the `ImpreseeHide` class we recommend that you use the `beforeLoadResults` or the `afterLoadResults` functions to locate the elements you wish to hide, and to add the `ImpreseeHide` class to them.
+
 If you have any question regarding integration via this snippet, please contact support@impresee.com
