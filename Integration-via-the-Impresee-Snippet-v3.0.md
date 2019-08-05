@@ -1,0 +1,96 @@
+The Impresee snippet is a short piece of code written in _Javascript_ that has all the necessary to integrate an e-commerce site with Impresee’s search services. The functionalities it includes are the following:
+* A drawing canvas
+* Option to upload images from the filesystem or directly from a camera
+* A modal window that displays the uploaded image, which allows cropping the picture
+* Performing visual searches
+* Displaying search results
+
+The snippet works by loading all the code that is necessary to perform the visual searches into the browser. To operate, the snippet will capture the clicks on the buttons that are set to activate each type of visual search.
+
+### Integration
+
+The snippet must be integrated into any view of the online store where Impresee’s visual searches are to be enabled. Generally, it is enough to add the code next to the search bar.
+In addition, the buttons that trigger each type of search must be added into the site.
+An example of how the snippet could look like is shown below:
+
+```
+<!-- Impresee code-->
+<script type="text/javascript">
+      window._wssee = window._wssee || [];
+      window._wssee.push({
+        setup: {
+          photoButton: "search-by-photo",
+          sketchButton: "search-by-sketch",
+          photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
+          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
+      });
+    var impresee = document.createElement('script');
+    impresee.type = 'text/javascript';
+    impresee.async = true;
+    impresee.src = https://api.impresee.com/snippet/v3.0/impresee.js';
+    var first = document.getElementsByTagName('script')[0];
+    first.parentNode.insertBefore(impresee, first);
+</script>
+<!-- End Impresee code-->
+```
+
+`_wssee` is a javascript object variable that contains Impresee’s configuration, which is available at window level. The properties of this object indicate what kind of search services will be enabled and how the results of the searches will be displayed.
+This object has different keys that will allow you to customize the search process and results. There is only one key that is optional, which is the `setup` key. The value assigned to `setup` is an object that describes how the search will be triggered, your Impresee applications, and other things such as the main color of the results and the container of the grid of results.
+To enable the search-by-picture service you must include a `photoButton` (the  CSS class of the button that'll trigger the visual search), and a `photoApp` (your Impresee search-by-picture application) properties in `setup`.
+To enable the search-by-sketch service you must include a `sketchButton` (the  CSS class of the button that'll trigger the search by sketch), and a `sketchApp` (your Impresee search-by-sketch application) properties in `setup`.
+For example, suppose that you have two buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
+
+```
+<img class="search-by-photo" src="img/Foto.svg"/>
+<img class="search-by-sketch" src="img/Sketch.svg"/>
+```
+
+What you have to do is create the `_wssee`, and assign a `setup` key as shown below object and add both a `photo` and a `sketch` properties, as shown below
+
+```
+      window._wssee = window._wssee || [];
+      window._wssee.push({
+        setup: {
+          photoButton: "search-by-photo",
+          sketchButton: "search-by-sketch",
+          photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
+          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
+      });
+```
+
+The `setup` variable accepts extra optional properties, these options allows you to customize how the results will be displayed, how the layout will look, and more:
+| Option              | Description                                                                    | Type       | Default         | Example                                                     |
+|---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
+| `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
+| `mainColor`         | Main color of the search interface, which can be seen displayed on the buttons | hex value  | `#9CD333`       | #999999                                                     |
+| `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function() {}` | `function() {   console.log('results'); }`                  |
+| `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function() {}` | `function() {   console.log('before results'); }`           |
+| `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
+| `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{     goToProductDetailsButtonLabel: "See more details" }` |
+Impresee's snippet includes a modal window, that allows end-user to pick and crop images, and to sketch. This window alongside some buttons, include some texts which may be personalized by creating a javascript file and including it before the snippet
+
+```
+<script type="text/javascript" src="texts.js"></script>
+```
+
+In order to work, this javascript file must contain some variables, which will define the texts to be places in the different parts of the modal and in the buttons:
+
+```
+var impreseeTitleSketch         = "Draw what you want" // Title of the modal window when in sketch mode
+var impreseeTitlePhoto          = "Search by photo"    // Title of the modal window when in image-crop mode
+var impreseeTitleResults        = "Search results"     // Title of the modal window (or of the DOM element) when displaying the search results
+var impreseeSearchButton        = "Search"             // Title of the modal window when in sketch mode
+var impreseeChangePictureButton = "Change image"       // Change image button text, available in crop-image mode
+var impreseeCropAndSearchButton = "Crop and search"    // Crop and search button text, available in crop-image mode
+var impreseeEraseButton         = "Erase"              // Clear screen button text, available in sketch mode
+var impreseeExitButton          = "Close"              // Close modal/DOM element button text
+var impreseeReadMoreButton      = "Read more"          // Go to product details button, available when displaying the search results
+var impreseeYourSearchText      = "Your search was performed with this image:"  // Title of the modal/DOM element when displaying the search results
+var impreseeSearchAgain         = "Search again"       // Search again section title, available when displaying the search results
+var impreseeWithSketchButton    = "By sketch"          // Search again by sketch button text, available when displaying the search results
+var impreseeWithPhotoButton     = "By photo"           // Search again by picture button text, available when displaying the search results
+var impreseeSearching           = "Searching"          // Title of the modal when triggering a search
+var impreseeYouCan              = "You can crop the image with"  // Instruction that appear below the title in a modal in a crop-image mode
+```
+
+For any doubt or question, please contact support@impresee.com
