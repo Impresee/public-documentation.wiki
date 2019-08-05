@@ -12,7 +12,7 @@ https://api.impresee.com/ImpreseeSearch/api/v2/search/products/<your_impresee_ap
 The body of this request is a `JSON` with two parameters:
 
 1. `search_image_base64`: Query image encoded in base64 format.
-2. `search_text`: Text query (used to search using both image and text) [Optional]
+2. `search_text`: Text query (used to search using both image and text, or only by text) 
 
 An example of this JSON can be seen below
 
