@@ -59,6 +59,7 @@ What you have to do is create the `_wssee`, and assign a `setup` key as shown be
 ```
 
 The `setup` variable accepts extra optional properties, these options allows you to customize how the results will be displayed, how the layout will look, and more:
+```
 | Option              | Description                                                                    | Type       | Default         | Example                                                     |
 |---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
 | `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
@@ -66,31 +67,46 @@ The `setup` variable accepts extra optional properties, these options allows you
 | `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function() {}` | `function() {   console.log('results'); }`                  |
 | `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function() {}` | `function() {   console.log('before results'); }`           |
 | `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
-| `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{     goToProductDetailsButtonLabel: "See more details" }` |
-Impresee's snippet includes a modal window, that allows end-user to pick and crop images, and to sketch. This window alongside some buttons, include some texts which may be personalized by creating a javascript file and including it before the snippet
-
-```
-<script type="text/javascript" src="texts.js"></script>
+| `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{ goToProductDetailsButtonLabel: "See more details" }` |
 ```
 
-In order to work, this javascript file must contain some variables, which will define the texts to be places in the different parts of the modal and in the buttons:
+The `_wssee` object also has an optional key, this is `texts`, which corresponds an object, which keys allow customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
+
+With this `_wssee` can look as follows:
+```
+      window._wssee = window._wssee || [];
+      window._wssee.push({
+        debug: true,
+        setup: {
+          //useDetection: true,
+          photoButton: "search-by-photo",
+          sketchButton: "search-by-sketch",
+          photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
+          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb",
+          container: "#root",
+          mainColor: "#999999",
+        },
+        texts: {
+          goToProductDetailsButtonLabel: "See more",
+          searchResultsTitle: "Search results",
+          searchButtonLabel: "Search"
+        }
+      });
+```
+
+The available keys for `texts` are shown below:
+
 
 ```
-var impreseeTitleSketch         = "Draw what you want" // Title of the modal window when in sketch mode
-var impreseeTitlePhoto          = "Search by photo"    // Title of the modal window when in image-crop mode
-var impreseeTitleResults        = "Search results"     // Title of the modal window (or of the DOM element) when displaying the search results
-var impreseeSearchButton        = "Search"             // Title of the modal window when in sketch mode
-var impreseeChangePictureButton = "Change image"       // Change image button text, available in crop-image mode
-var impreseeCropAndSearchButton = "Crop and search"    // Crop and search button text, available in crop-image mode
-var impreseeEraseButton         = "Erase"              // Clear screen button text, available in sketch mode
-var impreseeExitButton          = "Close"              // Close modal/DOM element button text
-var impreseeReadMoreButton      = "Read more"          // Go to product details button, available when displaying the search results
-var impreseeYourSearchText      = "Your search was performed with this image:"  // Title of the modal/DOM element when displaying the search results
-var impreseeSearchAgain         = "Search again"       // Search again section title, available when displaying the search results
-var impreseeWithSketchButton    = "By sketch"          // Search again by sketch button text, available when displaying the search results
-var impreseeWithPhotoButton     = "By photo"           // Search again by picture button text, available when displaying the search results
-var impreseeSearching           = "Searching"          // Title of the modal when triggering a search
-var impreseeYouCan              = "You can crop the image with"  // Instruction that appear below the title in a modal in a crop-image mode
+| Key                             | Description                                               | Default                                                     |
+|---------------------------------|-----------------------------------------------------------|-------------------------------------------------------------|
+| `goToProductDetailsButtonLabel` | Label of the button that leads to the product detail page | See more                                                    |
+| `searchResultsTitle`            | Title of the grid that contains the search results        | Search results                                              |
+| `searchButtonLabel`             | Label of any search button                                | Search                                                      |
+| `errorTitle`                    | Header of the error screen                                | Oops... We didn't expect this at all.                       |
+| `errorMessage`                  | Message displayed on the error screen                     | It seems our system is overheating, please try again later. |
+| `dragAndDropTitle`              | Header of the drag and drop image screen                  | Drag & Drop an image or just click here                     |
+| `dragAndDropMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
 ```
 
-For any doubt or question, please contact support@impresee.com
+If you have any question regarding integration via this snippet, please contact support@impresee.com
