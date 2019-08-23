@@ -28,7 +28,7 @@ An example of how the snippet could look like is shown below:
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
     impresee.async = true;
-    impresee.src = https://api.impresee.com/snippet/v3.0/impresee.min.js';
+    impresee.src = 'https://api.impresee.com/snippet/v3.0/impresee.min.js';
     var first = document.getElementsByTagName('script')[0];
     first.parentNode.insertBefore(impresee, first);
 </script>
