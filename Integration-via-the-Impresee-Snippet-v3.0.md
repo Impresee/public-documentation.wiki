@@ -35,10 +35,10 @@ An example of how the snippet could look like is shown below:
 <!-- End Impresee code-->
 ```
 
-`_wssee` is a javascript object variable that contains Impresee’s configuration, which is available at window level. The properties of this object indicate what kind of search services will be enabled and how the results of the searches will be displayed.
-This object has different keys that will allow you to customize the search process and results. There is only one key that is optional, which is the `setup` key. The value assigned to `setup` is an object that describes how the search will be triggered, your Impresee applications, and other things such as the main color of the results and the container of the grid of results.
-To enable the search-by-picture service you must include a `photoButton` (the  CSS class of the button that'll trigger the visual search), and a `photoApp` (your Impresee search-by-picture application) properties in `setup`.
-To enable the search-by-sketch service you must include a `sketchButton` (the  CSS class of the button that'll trigger the search by sketch), and a `sketchApp` (your Impresee search-by-sketch application) properties in `setup`.
+`_wssee` is a javascript object variable that contains Impresee’s configuration, which is available at window level. The properties of this object indicate what kind of search services will be enabled and how the results will be displayed.
+This object has different keys that will allow you to customize the search process and results. There is only one key that is required, which is the `setup` key. The value assigned to `setup` is an object that describes how the search will be triggered, your Impresee applications, and other things such as the main color of the results and the container of the grid of results.
+To enable the search-by-picture service you must include a `photoButton` key (the  CSS class of the button that'll trigger the visual search), and a `photoApp` key (your Impresee search-by-picture application) properties in `setup`.
+To enable the search-by-sketch service you must include a `sketchButton` key (the  CSS class of the button that'll trigger the search by sketch), and a `sketchApp` key (your Impresee search-by-sketch application) properties in `setup`.
 For example, suppose that you have two buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
 
 ```
@@ -55,7 +55,7 @@ What you have to do is create the `_wssee`, and assign a `setup` key as shown be
           photoButton: "search-by-photo",
           sketchButton: "search-by-sketch",
           photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
-          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
+          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb" }
       });
 ```
 
