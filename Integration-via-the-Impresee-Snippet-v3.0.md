@@ -23,6 +23,7 @@ An example of how the snippet could look like is shown below:
           sketchButton: "search-by-sketch",
           photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
           sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
+        }
       });
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
