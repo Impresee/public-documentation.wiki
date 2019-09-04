@@ -64,14 +64,14 @@ The `setup` variable accepts extra optional properties, these options allows you
 | Option              | Description                                                                    | Type       | Default         | Example                                                     |
 |---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
 | `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
-| `mainColor`         | Main color of the search interface, which can be seen displayed on the buttons | hex value  | `#9CD333`       | #999999                                                     |
+| `mainColor`         | Main color of the search interface, which can be seen on the buttons | hex value  | `#9CD333`       | #999999                                                     |
 | `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function() {}` | `function() {   console.log('results'); }`                  |
 | `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function() {}` | `function() {   console.log('before results'); }`           |
 | `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
 | `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{ goToProductDetailsButtonLabel: "See more details" }` |
 ```
 
-The `_wssee` object also has an optional key, this is `texts`, which corresponds an object, which keys allow customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
+The `_wssee` object also has an optional key `texts`, which corresponds an object, that allows the  customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
 
 With this `_wssee` can look as follows:
 ```
@@ -110,9 +110,14 @@ The available keys for `texts` are shown below:
 | `dragAndDropMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
 ```
 
+Impresee offers a Snap the look feature. In order to enable this functionality you only need to add a <code>useDetection</code> key in the <code>setup</code> object inside <code>_wssee</code>, and assign it a value of <code>true</code>.
+
+
+Remember that this feature is only available for apparel-based catalogs!
+
 ### Hints
 
 *  The CSS class `ImpreseeHide` can be used to hide elements. One interesting detail is that when the search results are closed, our system will find all elements with this class and remove the class from them. This allows you to hide certain elements when displaying the results. This can be useful when using the `container` option. 
-* If you decide to use the `ImpreseeHide` class we recommend that you use the `beforeLoadResults` or the `afterLoadResults` functions to locate the elements you wish to hide. You can also add the `ImpreseeHide` class to those elements inside any of these functions.
+* If you decide to use the `ImpreseeHide` class we recommend that you use the `beforeLoadResults` or the `afterLoadResults` functions to locate the elements you wish to hide. You can also add the `ImpreseeHide` class to those elements inside of any of these functions.
 
 If you have any question regarding integration via this snippet, please contact support@impresee.com
