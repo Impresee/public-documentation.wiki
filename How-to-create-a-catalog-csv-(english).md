@@ -3,8 +3,8 @@
 The set of products to perform the searches can be described via a CSV. This file contains all product information that is required to perform searches and display search results: categories, images, and product textual attributes. The CSV file has the following structure:
 
 
-| Id  | Title  | URL | Image URL | [Description] | [Price]  | [Category]  |
-| ----|--------|-----|-----------|---------------|----------|-------------|
+| Id  | Title  | URL | Image URL | [Description] | [Price]  | [Category]  | [Normal Price]  |
+| ----|--------|-----|-----------|---------------|----------|-------------| -------------   |
 
 
 Each row of the document will contain a single product information, an example can be seen below:
