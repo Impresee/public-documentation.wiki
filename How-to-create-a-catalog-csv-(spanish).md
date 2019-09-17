@@ -3,8 +3,8 @@
 El conjunto de productos para realizar la búsqueda se puede definir mediante un archivo CSV. Este archivo contiene la información de todos los productos, categorías, imágenes y textos sobre los que se desea buscar. El archivo CSV posee la siguiente estructura:
 
 
-| Id  | Título | Url| UrlImagen | [Descripción] | [Precio] | [Categoría] |
-| ----|--------|-----|----------|---------------|----------|-------------|
+| Id  | Título | Url| UrlImagen | [Descripción] | [Precio] | [Categoría] | [Precio normal] |
+| ----|--------|-----|----------|---------------|----------|-------------| ----------------|
 
 
 Cada fila del documento contendrá la información de un producto determinado como se puede ver en el siguiente ejemplo : 
