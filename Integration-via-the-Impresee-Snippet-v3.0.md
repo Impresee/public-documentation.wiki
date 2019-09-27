@@ -77,7 +77,6 @@ With this `_wssee` can look as follows:
 ```
       window._wssee = window._wssee || [];
       window._wssee.push({
-        debug: true,
         setup: {
           //useDetection: true,
           photoButton: "search-by-photo",
