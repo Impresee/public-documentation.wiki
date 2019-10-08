@@ -69,6 +69,7 @@ The `setup` variable accepts extra optional properties, these options allows you
 | `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function() {}` | `function() {   console.log('before results'); }`           |
 | `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
 | `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{ goToProductDetailsButtonLabel: "See more details" }` |
+| `addSearchDataToUrl`| Add search related data to the URL, this allows reloading the search when refreshing the webpage    | `boolean`   | `false`            | `true` |
 ```
 
 The `_wssee` object also has an optional key `texts`, which corresponds an object, that allows the  customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
@@ -85,6 +86,7 @@ With this `_wssee` can look as follows:
           sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb",
           container: "#root",
           mainColor: "#999999",
+          addSearchDataToUrl: true,
         },
         texts: {
           goToProductDetailsButtonLabel: "See more",
