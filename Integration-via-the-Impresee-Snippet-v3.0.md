@@ -70,6 +70,8 @@ The `setup` variable accepts extra optional properties, these options allows you
 | `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
 | `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{ goToProductDetailsButtonLabel: "See more details" }` |
 | `addSearchDataToUrl`| Add search related data to the URL, this allows reloading the search when refreshing the webpage    | `boolean`   | `false`            | `true` |
+| `onlyCameraAsInput` | Used in mobile devices to only allow the usage of images only taken directly from the camera   | `boolean`   | `false`            | `true` |
+| `disableImageCrop`  | Used to disable the image crop screen. When true, the user is no loner given the option to crop the query   | `boolean`   | `false`            | `true` |
 ```
 
 The `_wssee` object also has an optional key `texts`, which corresponds an object, that allows the  customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
