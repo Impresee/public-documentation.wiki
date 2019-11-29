@@ -45,7 +45,7 @@ https://api.impresee.com/ImpreseeSearch/api/v2/search/products/[impresee-app-uui
 
 Where ``[impresee-app-uuid]`` is the same from the object detection service.
 The body of this request is a `JSON` with three parameters:
-* `detection_uid`: detection uid obtained from the detection service ([detecting objects inside images])(#Detecting-objects-inside-images)
+* `detection_uid`: detection uid obtained from the detection service ([detecting objects inside images](#Detecting-objects-inside-images))
 * `box_id` [Optional]: rank of the detection you want to use to search. 
 * `box` [Optional]: Used when searching an area of the images that was not detected. It is a `JSON` with four parameter:
     *`top`: A number between 0 and 1 indicating the position of the top of object of the object with respect to the query image
@@ -63,7 +63,7 @@ In this case the resulting `JSON` includes all the information from both the det
 * `query_url`: URL where the query can be found.
 * `search_uid`: Unique id of the search.
 * `detection_uid`: Unique id of the detection process
-* `detections`: Same structure as described on ([detecting objects inside images])(#Detecting-objects-inside-images)
-* `products`: Same structure as described on ([how to integrate Impresee Search API v2])(How-to-integrate-Impresee-Search-API-v2-(english))
-* `text_codes`: Same structure as described on ([how to integrate Impresee Search API v2])(How-to-integrate-Impresee-Search-API-v2-(english))
-* `categories_codes`: Same structure as described on ([how to integrate Impresee Search API v2])(How-to-integrate-Impresee-Search-API-v2-(english))
+* `detections`: Same structure as described on ([detecting objects inside images](#Detecting-objects-inside-images))
+* `products`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
+* `text_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
+* `categories_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
