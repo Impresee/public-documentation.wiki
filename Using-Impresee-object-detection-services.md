@@ -64,6 +64,6 @@ In this case the resulting `JSON` includes all the information from both the det
 * `search_uid`: Unique id of the search.
 * `detection_uid`: Unique id of the detection process
 * `detections`: Same structure as described on ([detecting objects inside images](#Detecting-objects-inside-images))
-* `products`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
-* `text_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
-* `categories_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)))
+* `products`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)#response))
+* `text_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)#response))
+* `categories_codes`: Same structure as described on ([how to integrate Impresee Search API v2](How-to-integrate-Impresee-Search-API-v2-(english)#response))
