@@ -109,8 +109,8 @@ The available keys for `texts` are shown below:
 | `searchButtonLabel`             | Label of any search button                                | Search                                                      |
 | `errorTitle`                    | Header of the error screen                                | Oops... We didn't expect this at all.                       |
 | `errorMessage`                  | Message displayed on the error screen                     | It seems our system is overheating, please try again later. |
-| `dragAndDropTitle`              | Header of the drag and drop image screen                  | Drag & Drop an image or just click here                     |
-| `dragAndDropMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
+| `dragAndDropImageTitle`              | Header of the drag and drop image screen                  | Drag & Drop an image or just click here                     |
+| `dragAndDropImageMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
 ```
 
 Impresee offers a Snap the look feature. In order to enable this functionality you only need to add a <code>useDetection</code> key in the <code>setup</code> object inside <code>_wssee</code>, and assign it a value of <code>true</code>.
