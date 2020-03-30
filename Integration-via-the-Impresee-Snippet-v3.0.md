@@ -3,6 +3,7 @@ The Impresee snippet is a short piece of code written in _Javascript_ that has a
 * Option to upload images from the filesystem or directly from a camera
 * A modal window that displays the uploaded image, which allows cropping the picture
 * Performing visual searches
+* Performing instant searches
 * Displaying search results
 
 The snippet works by loading all the code that is necessary to perform the visual searches into the browser. To operate, the snippet will capture the clicks on the buttons that are set to activate each type of visual search.
@@ -23,7 +24,18 @@ An example of how the snippet could look like is shown below:
           sketchButton: "search-by-sketch",
           photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
           sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
-        }
+        }, searchByText: {
+          useText: true,
+          searchBarSelector: '[name="q"]',,
+          searchDelayMilis: 300,
+          pressSeeAll: function(queryText) {
+          },
+          onCloseResults: function() {
+          },
+          onOpenDropDownResults: function() {
+          },
+          fullTextSearchContainerSelector: "#root"
+        },
       });
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
@@ -73,6 +85,13 @@ The `setup` variable accepts extra optional properties, these options allows you
 | `onlyCameraAsInput` | Used in mobile devices to only allow the usage of images only taken directly from the camera   | `boolean`   | `false`            | `true` |
 | `disableImageCrop`  | Used to disable the image crop screen. When true, the user is no loner given the option to crop the query   | `boolean`   | `false`            | `true` |
 ```
+
+To configure and enable the search by text or instant search functionality you also need to include a `searchByText` key, which has three required fields:
+1. `useText`: boolean that indicates whether or not the instant search will be enabled on the site (e.g. true)
+2. `searchBarSelector`: selector of the input part of search bar of the site, where people can actually type (e.g. #searchbar)
+3. `fullTextSearchContainerSelector`: selector of the container that will hold the full results. These are the ones that feature filters, pagination and more! (e.g. #root)
+
+The `searchByText` also has optional key values, which are described below:
 
 The `_wssee` object also has an optional key `texts`, which corresponds an object, that allows the  customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
 
