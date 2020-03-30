@@ -84,6 +84,10 @@ The `setup` variable accepts extra optional properties, these options allows you
 | `addSearchDataToUrl`| Add search related data to the URL, this allows reloading the search when refreshing the webpage    | `boolean`   | `false`            | `true` |
 | `onlyCameraAsInput` | Used in mobile devices to only allow the usage of images only taken directly from the camera   | `boolean`   | `false`            | `true` |
 | `disableImageCrop`  | Used to disable the image crop screen. When true, the user is no loner given the option to crop the query   | `boolean`   | `false`            | `true` |
+| `numberFractionDigits`  | Number of fraction digits to be included in prices   | `int`   | `2`            | `0` |
+| `decimalSeparator`  | Char used to separate fraction digits from the whole number   | `char`   | `,`            | `.` |
+| `currencySymbolAtTheEnd`  | Indicates whether the currency symbol should be at the back of the price or not   | `boolean`   | `false`            | `true` |
+| `colorOnSale`  | Color of the "On Sale" label that appears when products are on sale   | `hex value`   | `#FF0000`            | `#9CD333` |
 ```
 
 To configure and enable the search by text or instant search functionality you also need to include a `searchByText` key, which has three required fields:
@@ -93,6 +97,21 @@ To configure and enable the search by text or instant search functionality you a
 
 The `searchByText` also has optional key values, which are described below:
 
+```
+| Option                  | Description                                                                    | Type       | Default         | Example                                                     |
+|-------------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
+| `searchDelayMilis`      | The delay in milliseconds between the latest user input and the execution of the search result.                 | `int`   | `300`          | `100`                                                |
+| `pressSeeAll`           | Function that is executed when the user presses the "see all results buttons" or presses enter on the search input                | `function`   | `function (queryText) {}`          | `function(queryText) { window.location.href = "?IText=" + queryText; }`                                                |
+| `onCloseResults`        | Function that is executed when the user closes the full results screen                | `function `  | `function () {}`          | `function () { console.log('closing results') }`                                                |
+| `onOpenDropDownResults` | Function that is executed when the Instant Search dropdown appears, that is when a user clicks on the search bar | `function `   | `function () {}`          | `function () { console.log('opening dropdown') }`                                                |
+
+```
+_**Note:**_ The full search results will be loaded when Impresee's snippet finds an `IText` query param. This is why we recommend the `pressSeeAll ` function to be set to
+```
+function (queryText) {
+    window.location.href = "?IText=" + queryText;
+}
+```
 The `_wssee` object also has an optional key `texts`, which corresponds an object, that allows the  customization of textual labels that appear on screen, such as in the canvas, crop screen, among others.
 
 With this `_wssee` can look as follows:
