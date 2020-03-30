@@ -28,7 +28,7 @@ An example of how the snippet could look like is shown below:
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
     impresee.async = true;
-    impresee.src = 'https://api.impresee.com/snippet/v3.0/impresee.min.js';
+    impresee.src = 'https://api.impresee.com/snippet/v4.2/impresee.min.js';
     var first = document.getElementsByTagName('script')[0];
     first.parentNode.insertBefore(impresee, first);
 </script>
@@ -65,8 +65,8 @@ The `setup` variable accepts extra optional properties, these options allows you
 |---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
 | `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
 | `mainColor`         | Main color of the search interface, which can be seen on the buttons | hex value  | `#9CD333`       | #999999                                                     |
-| `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function() {}` | `function() {   console.log('results'); }`                  |
-| `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function() {}` | `function() {   console.log('before results'); }`           |
+| `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function(searchType) {}` | `function(searchType) {   console.log('results'); }`                  |
+| `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function(searchType) {}` | `function(searchType) {   console.log('before results'); }`           |
 | `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
 | `texts`             | An object that allows customization of textual labels that appear on screen    | `object`   | `{}`            | `{ goToProductDetailsButtonLabel: "See more details" }` |
 | `addSearchDataToUrl`| Add search related data to the URL, this allows reloading the search when refreshing the webpage    | `boolean`   | `false`            | `true` |
