@@ -177,7 +177,8 @@ Remember that this feature is only available for apparel-based catalogs!
 *  The CSS class `ImpreseeHide` can be used to hide elements. One interesting detail is that when the search results are closed, our system will find all elements with this class and remove the class from them. This allows you to hide certain elements when displaying the results. This can be useful when using the `container` option. 
 * If you decide to use the `ImpreseeHide` class we recommend that you use the `beforeLoadResults` or the `afterLoadResults` functions to locate the elements you wish to hide. You can also add the `ImpreseeHide` class to those elements inside of any of these functions.
 * The `beforeLoadResults` and `afterLoadResults` receive the search type as a parameter, this means that you can customize the look and feel of Instant search, search by sketch and search by photo separately. The search types of these kinds of search are: 
-   - Instant search: text
+   - Instant search: instant search
+   - Full search by text: text
    - Search by photo: photo 
    - Search by drawing: sketch
 * If you decide to embed the search results somewhere in your site, please take into consideration that this might fail if the container hides the overflowing content (CSS overflow:hidden). You can use the beforeLoadResults function to modify the overflow behavior of the container, and then you can use the onCloseResults function to have it back to normal. 
