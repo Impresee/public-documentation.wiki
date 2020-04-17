@@ -75,6 +75,7 @@ The `setup` variable accepts extra optional properties, these options allows you
 ```
 | Option              | Description                                                                    | Type       | Default         | Example                                                     |
 |---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
+| `loadAfterPageRender` | Indicates whether the code should be loaded before, or after the whole site loads (useful when search buttons are created dynamically)                | `boolean`   | `false`          | `true`                                                |
 | `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
 | `mainColor`         | Main color of the search interface, which can be seen on the buttons | hex value  | `#9CD333`       | #999999                                                     |
 | `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function(searchType) {}` | `function(searchType) {   console.log('results'); }`                  |
