@@ -12,13 +12,11 @@ https://api.impresee.com/ImpreseeSearch/api/v2/search/products/<your_impresee_ap
 The body of this request is a `JSON` with two parameters:
 
 1. `search_image_base64`: Query image encoded in base64 format.
-2. `search_text`: Text query (used to search using both image and text, or only by text) 
 
 An example of this JSON can be seen below
 
 ```
 {
-    "search_text": "Boots",
     "search_image_base64":
 "/9j/4AAQSkZJRgABAQAAAwADAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAAB/AAAAMgAAAH8AAAAyAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAAGgAwAEAAAAAQAAAAEAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAAEAAQMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/3QAEAAH/2gAMAwEAAhEDEQA/AOMooooA/9k=" 
 }
@@ -56,7 +54,6 @@ Once the server has finished performing the search process it will return a `JSO
 * `error_message`: Empty if status value is 0.
 * `query_url`: URL where the query can be found.
 * `search_uid`: Unique id of the search.
-* `query_text`: Text used to search
 * `products`: Array of products which images appear similar to the query. The array is ordered by the product's similarity to the query, meaning that the first product is the most similar. Each product has five fields:
   * `rank`: Position in the result list. A value of 1 indicates that product is the most similar to the query.
   * `product_url`: URL of the product inside the e-commerce site.
@@ -84,7 +81,6 @@ Figure 3 shows an example of a search result. Please note that the size of this 
     "status": 0,
     "impresee_version": 2,
     "search_uid": "xv3sd6qqse9gh123",
-    "query_text": "",
     "query_url": "https://api.impresee.com/MediaServer/w/.../q.jpg",
     "products": [
         {
