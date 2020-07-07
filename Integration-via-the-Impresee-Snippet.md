@@ -40,7 +40,7 @@ An example of how the snippet could look like is shown below:
     var impresee = document.createElement('script');
     impresee.type = 'text/javascript';
     impresee.async = true;
-    impresee.src = 'https://api.impresee.com/snippet/v4.2/impresee.min.js';
+    impresee.src = 'https://api.impresee.com/snippet/v4.3/impresee.min.js';
     var first = document.getElementsByTagName('script')[0];
     first.parentNode.insertBefore(impresee, first);
 </script>
@@ -105,7 +105,11 @@ The `searchByText` also has optional key values, which are described below:
 | `pressSeeAll`           | Function that is executed when the user presses the "see all results buttons" or presses enter on the search input                | `function`   | `function (queryText) {}`          | `function(queryText) { window.location.href = "?IText=" + queryText; }`                                                |
 | `onCloseResults`        | Function that is executed when the user closes the full results screen                | `function `  | `function () {}`          | `function () { console.log('closing results') }`                                                |
 | `onOpenDropDownResults` | Function that is executed when the Instant Search dropdown appears, that is when a user clicks on the search bar | `function `   | `function () {}`          | `function () { console.log('opening dropdown') }`                                                |
-
+| `onCloseResults`      |  Function that is executed when the Instant Search dropdown is closed                  | `function`   | `function () {}`              | `function () { console.log('closing dropdown') }`                                               |
+| `fullTextSearchContainerSelector`      |  Selector of the DOM element that will contain the search results grid                 | `string`   | `null`              | `.container`                                               |
+| `computeTopFromElement`      |  Selector of the DOM element to be used when position the search results grid vertically (usually it should be to site's header)                 | `string`   | `null`              | `header`                                               |
+| `instantFull`      |  Tells the snippet to load the results from the full search without reloading the site  (we recommend to set this option to true and use the  `computeTopFromElement` to locate the grid in a nice position)              | `bool`   | `false`              | `true`                                               |
+| `useButtonAsSearchBar`      |  Displays a button in the lower left corner of the site, which will work as a search bar. Recommended for sites with no search bar            | `bool`   | `false`              | `true`                                               |
 ```
 _**Note:**_ The full search results will be loaded when Impresee's snippet finds an `IText` query param. This is why we recommend the `pressSeeAll ` function to be set to
 ```
