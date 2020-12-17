@@ -20,28 +20,77 @@ An example of how the snippet could look like is shown below:
       window._wssee = window._wssee || [];
       window._wssee.push({
         setup: {
-          photoButton: "search-by-photo",
-          sketchButton: "search-by-sketch",
-          photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
-          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb"
-        }, searchByText: {
+          photoButton: "search-by-photo", 
+          photoApp: "your_search_by_image_code",
+          sketchButton: "search-by-sketch", 
+          sketchApp: "your_search_by_drawing_code",
+          loadAfterPageRender: true,
+          useDetection: false,
+          addSearchDataToUrl: false,
+          displayOnSaleProducts: true,
+          onlyCameraAsInput: false,
+          disableImageCrop: false,
+          mainColor: "#bababa",
+          numberFractionDigits: 2,
+          thousandsSeparator: ".",
+          decimalSeparator: ",",
+          currencySymbolAtTheEnd: false,
+          colorOnSale: "#ff0000",
+          customGoogleAnalytics: "YOU GOOGLE ANALYTICS CODE OR EMPTY",
+          afterLoadResults: function (searchType) { },
+          beforeLoadResults: function (searchType) { },
+          onSearchFailed: function () { },
+          onCloseResults: function () { },
+        },
+        searchByText: {
           useText: true,
-          searchBarSelector: '[name="q"]',,
+          searchBarSelector: "[name=q],input[name=s]",
+          textSearchApp: 'your_search_by_text_code',
           searchDelayMilis: 300,
+          fullTextSearchContainerSelector: "body",
+          computeTopFromElement: "header,.header",
+          useButtonAsSearchBar: true,
+          buttonSearchBarLocation: "BOTTOM_LEFT",
           pressSeeAll: function(queryText) {
           },
           onCloseResults: function() {
           },
           onOpenDropDownResults: function() {
           },
-          fullTextSearchContainerSelector: "#root"
+        },
+        texts: {
+          currencySymbol : "$",
+          searchResultsTitle : "Search results",
+          searchButtonLabel : "Search",
+          oops : "Oops...",
+          error : " We didn't expect this at all.",
+          errorDescription : "It seems our system is overheating, please try again later.",
+          dragAndDropImageTitle : "Drag & Drop an image or just click here",
+          dragAndDropImageMessage : "Upload the image you'd like to use to search",
+          customSelectionSearchLabel : "Custom search",
+          recommendedCategories : "Recommended categories",
+          startWriting : "Start typing to search",
+          seeAllResults : "See all results",
+          noMatchingResult : "We couldn't find any results for: ",
+          onSale : "On sale",
+          searchRecommendedProducts: "Recommended products",
+          numberResultsTitle : "Displaying {1} results",
+          resultsTitleForMobile : "Displaying {1} results for \"{2}\"",
+          filtersTitle : "Filters",
+          clearFilters : "Clear filters",
+          sortBy : "Sort by",
+          applyFilters : "Apply",
+          tryAgainWhenNoResults : "Why don't you try drawing or taking a picture of what you want?",
+          searchByPhoto: "Search by image",
+          searchBySketch: "Search by drawing",
+          resultsTitleforTextSearch: "Search results for"
         },
       });
-    var impresee = document.createElement('script');
-    impresee.type = 'text/javascript';
+    var impresee = document.createElement("script");
+    impresee.type = "text/javascript";
     impresee.async = true;
-    impresee.src = 'https://api.impresee.com/snippet/v4.3/impresee.min.js';
-    var first = document.getElementsByTagName('script')[0];
+    impresee.src = "https://cdn.impresee.com/snippet/v4.4/impresee.min.js";
+    var first = document.getElementsByTagName("script")[0];
     first.parentNode.insertBefore(impresee, first);
 </script>
 <!-- End Impresee code-->
@@ -138,11 +187,16 @@ With this `_wssee` can look as follows:
           //useDetection: true,
           photoButton: "search-by-photo",
           sketchButton: "search-by-sketch",
-          photoApp: "da59c2aa-3c29-4f75-9c9d-4dce8de8a022",
-          sketchApp: "69d39983-d67e-4959-8fb1-ffb86fec25eb",
+          photoApp: "your_search_by_image_code",
+          sketchApp: "your_search_by_drawing_code",
           container: "#root",
           mainColor: "#999999",
           addSearchDataToUrl: true,
+        },
+        searchByText: {
+          useText: true,
+          searchBarSelector: "[name=q],input[name=s]",
+          textSearchApp: 'your_search_by_text_code',
         },
         texts: {
           goToProductDetailsButtonLabel: "See more",
@@ -194,10 +248,10 @@ Remember that this feature is only available for apparel-based catalogs!
 *  The CSS class `ImpreseeHide` can be used to hide elements. One interesting detail is that when the search results are closed, our system will find all elements with this class and remove the class from them. This allows you to hide certain elements when displaying the results. This can be useful when using the `container` option. 
 * If you decide to use the `ImpreseeHide` class we recommend that you use the `beforeLoadResults` or the `afterLoadResults` functions to locate the elements you wish to hide. You can also add the `ImpreseeHide` class to those elements inside of any of these functions.
 * The `beforeLoadResults` and `afterLoadResults` receive the search type as a parameter, this means that you can customize the look and feel of Instant search, search by sketch and search by photo separately. The search types of these kinds of search are: 
-   - Instant search: instant search
-   - Full search by text: text
-   - Search by photo: photo 
-   - Search by drawing: sketch
-* If you decide to embed the search results somewhere in your site, please take into consideration that this might fail if the container hides the overflowing content (CSS overflow:hidden). You can use the beforeLoadResults function to modify the overflow behavior of the container, and then you can use the onCloseResults function to have it back to normal. 
+   - Instant search: `instant search`
+   - Full search by text: `text`
+   - Search by photo: `photo` 
+   - Search by drawing: `sketch`
+* If you decide to embed the search results somewhere in your site, please take into consideration that this might fail if the container hides the overflowing content (CSS `overflow:hidden`). You can use the `beforeLoadResults` function to modify the overflow behavior of the container, and then you can use the `onCloseResults` function to have it back to normal. 
 
-If you have any question regarding integration via this snippet, please contact support@impresee.com
+If you have any question regarding integration via this snippet, please contact [support@impresee.com](mailto:support@impresee.com)
