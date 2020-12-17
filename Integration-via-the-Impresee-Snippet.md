@@ -5,13 +5,15 @@ The Impresee snippet is a short piece of code written in _Javascript_ that has a
 * Performing visual searches
 * Performing instant searches
 * Displaying search results
+* Instant search screen
+* Full search screen, with filters, ordering and pagination options
 
 The snippet works by loading all the code that is necessary to perform the visual searches into the browser. To operate, the snippet will capture the clicks on the buttons that are set to activate each type of visual search.
 
 ### Integration
 
-The snippet must be integrated into any view of the online store where Impresee’s visual searches are to be enabled. Generally, it is enough to add the code next to the search bar.
-In addition, the buttons that trigger each type of search must be added into the site.
+The snippet must be integrated into any view of the online store where Impresee’s features are to be enabled. Generally, it is enough to add the code next to the search bar.
+In addition, the buttons that trigger each type of search must be added into the site (this must be done only if the `search by text` is disabled, it is otherwise optional).
 An example of how the snippet could look like is shown below:
 
 ```
