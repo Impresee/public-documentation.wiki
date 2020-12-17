@@ -156,31 +156,32 @@ The available keys for `texts` are shown below:
 
 
 ```
-| Key                             | Description                                               | Default                                                     |
-|---------------------------------|-----------------------------------------------------------|-------------------------------------------------------------|
-| `searchResultsTitle`            | Title of the grid that contains the search results        | Search results                                              |
-| `searchButtonLabel`             | Label of any search button                                | Search                                                      |
-| `oops`                          | Surprise exclamation used when an error occurs                               | Oops ...                       |
-| `errorTitle`                    | Header of the error screen                                | We didn't expect this at all.                       |
-| `errorMessage`                  | Message displayed on the error screen                     | It seems our system is overheating, please try again later. |
-| `dragAndDropImageTitle`              | Header of the drag and drop image screen                  | Drag & Drop an image or just click here                     |
-| `dragAndDropImageMessage`            | Message displayed on the drag and drop image screen       | Upload the image you'd like to use to search                |
-| `customSelectionSearchLabel`            | Message displayed when re-cropping a query        | Custom search                |
-| `startWriting`            | Message displayed before the user starts typing in the Instant Search dropdown        | Start typing to search                |
-| `currencySymbol`            | Currency symbol used when displaying prices               | $ |
-| `searchByPhoto`            | Search by photo label that appears on the Instant Search dropdown        | Search by photo                |
-| `searchBySketch`            | Search by drawing label that appears on the Instant Search dropdown        | Search by drawing                |
-| `seeAllResults`            | See all results label that appears on the Instant Search dropdown after results are painted on the screen        | See all results                |
-| `noMatchingResult`            | Text that appears when no results match        | We couldn't find any results for:                 |
-| `onSale`            | On sale label used on products that are on sale        | On sale                 |
-| `resultsTitleforTextSearch`            | Header for the full text search results screen (Desktop)       | Search results for                 |
-| `numberResultsTitle`            | Header that displays the number of results (Desktop). If you decide to modify this text, please keep the placeholder ({1})       | Displaying {1} results                 |
-| `resultsTitleForMobile`            | Header for the full text search results screen (Mobile) If you decide to modify this text, please keep the placeholders      | Displaying {1} results for \"{2}\"                 |
-| `filtersTitle`            | Header for the filter column (Mobile)      | Filters                 |
-| `clearFilters`            | Clear filters button label      | Clear filters                 |
-| `sortBy`            | Sort by select label      | Sort by                 |
-| `applyFilters`            | Apply filters button label (Mobile only)     | Apply                |
-| `tryAgainWhenNoResults`   | Label that motivates users to keep searching when no results match     | Why don't you try drawing or taking a picture of what you want?                |
+| Key                          | Description                                                                                                                | Default                                                         |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| `searchResultsTitle`         | Title of the grid that contains the search results                                                                         | Search results                                                  |
+| `searchButtonLabel`          | Label of any search button                                                                                                 | Search                                                          |
+| `oops`                       | Surprise exclamation used when an error occurs                                                                             | Oops ...                                                        |
+| `error`                      | Header of the error screen                                                                                                 | We didn't expect this at all.                                   |
+| `errorDescription`           | Message displayed on the error screen                                                                                      | It seems our system is overheating, please try again later.     |
+| `dragAndDropImageTitle`      | Header of the drag and drop image screen                                                                                   | Drag & Drop an image or just click here                         |
+| `dragAndDropImageMessage`    | Message displayed on the drag and drop image screen                                                                        | Upload the image you'd like to use to search                    |
+| `customSelectionSearchLabel` | Message displayed when re-cropping a query                                                                                 | Custom search                                                   |
+| `startWriting`               | Message displayed before the user starts typing in the Instant Search dropdown                                             | Start typing to search                                          |
+| `currencySymbol`             | Currency symbol used when displaying prices                                                                                | $                                                               |
+| `searchByPhoto`              | Search by photo label that appears on the Instant Search dropdown                                                          | Search by photo                                                 |
+| `searchBySketch`             | Search by drawing label that appears on the Instant Search dropdown                                                        | Search by drawing                                               |
+| `seeAllResults`              | See all results label that appears on the Instant Search dropdown after results are painted on the screen                  | See all results                                                 |
+| `noMatchingResult`           | Text that appears when no results match                                                                                    | We couldn't find any results for:                               |
+| `onSale`                     | On sale label used on products that are on sale                                                                            | On sale                                                         |
+| `resultsTitleforTextSearch`  | Header for the full text search results screen (Desktop)                                                                   | Search results for                                              |
+| `numberResultsTitle`         | Header that displays the number of results (Desktop). If you decide to modify this text, please keep the placeholder ({1}) | Displaying {1} results                                          |
+| `resultsTitleForMobile`      | Header for the full text search results screen (Mobile) If you decide to modify this text, please keep the placeholders    | Displaying {1} results for \"{2}\"                              |
+| `filtersTitle`               | Header for the filter column (Mobile)                                                                                      | Filters                                                         |
+| `clearFilters`               | Clear filters button label                                                                                                 | Clear filters                                                   |
+| `sortBy`                     | Sort by select label                                                                                                       | Sort by                                                         |
+| `applyFilters`               | Apply filters button label (Mobile only)                                                                                   | Apply                                                           |
+| `tryAgainWhenNoResults`      | Label that motivates users to keep searching when no results match                                                         | Why don't you try drawing or taking a picture of what you want? |
+
 ```
 
 Impresee offers a Snap the look feature. In order to enable this functionality you only need to add a <code>useDetection</code> key in the <code>setup</code> object inside <code>_wssee</code>, and assign it a value of <code>true</code>.
