@@ -105,8 +105,8 @@ To enable the search-by-sketch service you must include a `sketchButton` key (th
 For example, suppose that you have two buttons as shown below, and you wish to configure both search-by-picture and search-by-sketch.
 
 ```
-<img class="search-by-photo" src="img/Foto.svg"/>
-<img class="search-by-sketch" src="img/Sketch.svg"/>
+<img class="search-by-photo" src="img/photo.svg"/>
+<img class="search-by-sketch" src="img/sketch.svg"/>
 ```
 
 What you have to do is create the `_wssee`, and assign a `setup` key as shown below object and add both a `photo` and a `sketch` properties, as shown below
