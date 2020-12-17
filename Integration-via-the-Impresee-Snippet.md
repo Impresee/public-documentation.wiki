@@ -74,27 +74,28 @@ What you have to do is create the `_wssee`, and assign a `setup` key as shown be
 
 The `setup` variable accepts extra optional properties, these options allows you to customize how the results will be displayed, how the layout will look, and more:
 ```
-| Option              | Description                                                                    | Type       | Default         | Example                                                     |
-|---------------------|--------------------------------------------------------------------------------|------------|-----------------|-------------------------------------------------------------|
-| `loadAfterPageRender` | Indicates whether the code should be loaded before, or after the whole site loads (useful when search buttons are created dynamically)                | `boolean`   | `false`          | `true`                                                |
-| `container`         | Selector of the DOM element that'll contain the search results                 | `string`   | `null`          | `.container`                                                |
-| `mainColor`         | Main color of the search interface, which can be seen on the buttons | hex value  | `#9CD333`       | #999999                                                     |
-| `afterLoadResults`  | Function that is called after results are added into the DOM                   | `function` | `function(searchType) {}` | `function(searchType) {   console.log('results'); }`                  |
-| `beforeLoadResults` | Function that is called before results are added into the DOM                  | `function` | `function(searchType) {}` | `function(searchType) {   console.log('before results'); }`           |
-| `onSearchFailed`    | Function called when a search fails                                            | `function` | `function() {}` | `function() {   console.log('search failed'); }`            |
-| `onCloseResults`    | Function called when results are closed                                             | `function` | `function() {}` | `function() {   console.log('search closed'); }`            |
-| `addSearchDataToUrl`| Add search related data to the URL, this allows reloading the search when refreshing the webpage    | `boolean`   | `false`            | `true` |
-| `onlyCameraAsInput` | Used in mobile devices to only allow the usage of images only taken directly from the camera   | `boolean`   | `false`            | `true` |
-| `disableImageCrop`  | Used to disable the image crop screen. When true, the user is no loner given the option to crop the query   | `boolean`   | `false`            | `true` |
-| `numberFractionDigits`  | Number of fraction digits to be included in prices   | `int`   | `2`            | `0` |
-| `decimalSeparator`  | Char used to separate fraction digits from the whole number   | `char`   | `,`            | `.` |
-| `thousandsSeparator`  | Char used to separate thousands from the whole number   | `char`   | `.`            | `,` |
-| `currencySymbolAtTheEnd`  | Indicates whether the currency symbol should be at the back of the price or not   | `boolean`   | `false`            | `true` |
-| `colorOnSale`  | Color of the "On Sale" label that appears when products are on sale   | `hex value`   | `#FF0000`            | `#9CD333` |
-| `useDetection`  | Indicate whether to sue detection or not (Note: use true ONLY if you selected fashion & apparel)   | `bool`   | `false`  | `true` |
-| `displayOnSaleProducts`  | Show "On sale" sign on products with a discount  | `bool`   | `true`            | `false` |
-| `currencySymbolAtTheEnd`  | Place currency symbol at the end of the price (right side)  | `bool`   | `false`            | `true` |
-| `customGoogleAnalytics`  | Google analytics code, used to register search events  | `string`   | ``            | `UA-XXXXX-Y` |
+| Option                   | Description                                                                                                                            | Type        | Default                   | Example                                                     |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------|-------------|---------------------------|-------------------------------------------------------------|
+| `loadAfterPageRender`    | Indicates whether the code should be loaded before, or after the whole site loads (useful when search buttons are created dynamically) | `boolean`   | `false`                   | `true`                                                      |
+| `container`              | Selector of the DOM element that'll contain the search results                                                                         | `string`    | `null`                    | `.container`                                                |
+| `mainColor`              | Main color of the search interface, which can be seen on the buttons                                                                   | hex value   | `#9CD333`                 | #999999                                                     |
+| `afterLoadResults`       | Function that is called after results are added into the DOM                                                                           | `function`  | `function(searchType) {}` | `function(searchType) {   console.log('results'); }`        |
+| `beforeLoadResults`      | Function that is called before results are added into the DOM                                                                          | `function`  | `function(searchType) {}` | `function(searchType) {   console.log('before results'); }` |
+| `onSearchFailed`         | Function called when a search fails                                                                                                    | `function`  | `function() {}`           | `function() {   console.log('search failed'); }`            |
+| `onCloseResults`         | Function called when results are closed                                                                                                | `function`  | `function() {}`           | `function() {   console.log('search closed'); }`            |
+| `addSearchDataToUrl`     | Add search related data to the URL, this allows reloading the search when refreshing the webpage                                       | `boolean`   | `false`                   | `true`                                                      |
+| `onlyCameraAsInput`      | Used in mobile devices to only allow the usage of images only taken directly from the camera                                           | `boolean`   | `false`                   | `true`                                                      |
+| `disableImageCrop`       | Used to disable the image crop screen. When true, the user is no loner given the option to crop the query                              | `boolean`   | `false`                   | `true`                                                      |
+| `numberFractionDigits`   | Number of fraction digits to be included in prices                                                                                     | `int`       | `2`                       | `0`                                                         |
+| `decimalSeparator`       | Char used to separate fraction digits from the whole number                                                                            | `char`      | `,`                       | `.`                                                         |
+| `thousandsSeparator`     | Char used to separate thousands from the whole number                                                                                  | `char`      | `.`                       | `,`                                                         |
+| `currencySymbolAtTheEnd` | Indicates whether the currency symbol should be at the back of the price or not                                                        | `boolean`   | `false`                   | `true`                                                      |
+| `colorOnSale`            | Color of the "On Sale" label that appears when products are on sale                                                                    | `hex value` | `#FF0000`                 | `#9CD333`                                                   |
+| `useDetection`           | Indicate whether to sue detection or not (Note: use true ONLY if you selected fashion & apparel)                                       | `bool`      | `false`                   | `true`                                                      |
+| `displayOnSaleProducts`  | Show "On sale" sign on products with a discount                                                                                        | `bool`      | `true`                    | `false`                                                     |
+| `currencySymbolAtTheEnd` | Place currency symbol at the end of the price (right side)                                                                             | `bool`      | `false`                   | `true`                                                      |
+| `customGoogleAnalytics`  | Google analytics code, used to register search events                                                                                  | `string`    | ``                        | `UA-XXXXX-Y`                                                |
+
 ```
 
 To configure and enable the search by text or instant search functionality you also need to include a `searchByText` key, which has three required fields:
