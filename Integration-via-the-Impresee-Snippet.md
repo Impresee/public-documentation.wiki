@@ -171,7 +171,7 @@ The `searchByText` also has optional key values, which are described below:
 | `useText`                         | Use search by text feature                                                                                                                                                                                  | `bool`      | `true`                    | `false`                                                                 |
 | `searchBarSelector`               | Search bar selector                                                                                                                                                                                         | `string`    | `[name=q]`                | `[name=q],input[name=s]`                                                |
 | `buttonSearchBarLocation`         | Position of the floating button. Possible values: BOTTOM_LEFT, TOP_LEFT, MIDDLE_LEFT, BOTTOM_RIGHT, TOP_RIGHT, MIDDLE_RIGHT                                                                                 | `string`    | `BOTTOM_LEFT`             | `TOP_RIGHT`                                                             |
-                                            |
+                                            
 ```
 _**Note:**_ The full search results will be loaded when Impresee's snippet finds an `IText` query param. This is why we recommend the `pressSeeAll ` function to be set to
 ```
