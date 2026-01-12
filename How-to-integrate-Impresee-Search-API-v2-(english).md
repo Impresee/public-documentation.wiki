@@ -23,7 +23,7 @@ Essentially, the message sent to this endpoint is a `JSON` one of these paramete
 
 You can include two or more search parameters in `JSON` message and the search with intersect all the results, effectively combining text and visual search.
 
-An example of this JSON for query by text can be seen below:
+An example of query JSON for searching by text can be seen below:
 ```
 {
     "query_text": "white sneakers" 
@@ -37,12 +37,11 @@ An example of query JSON for visual search:
     "query_image": {
         "image_base64":
 "/9j/4AAQSkZJRgABAQAAAwADAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAAB/AAAAMgAAAH8AAAAyAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAAGgAwAEAAAAAQAAAAEAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAAEAAQMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/3QAEAAH/2gAMAwEAAhEDEQA/AOMooooA/9k=" 
-        }
     }
 }
 ```
 
-## Response
+## Response message
 
 Once the server has finished the search process it will return a `JSON` with the following fields:
 
@@ -86,7 +85,7 @@ Figure 3 shows an example of a search result.
             "description": "Aire Acondicionado MMT09CDBWCCC8 convencional 9000 BTUs 220 v".
             "image": "https://api.impresee.com/MediaServer/b/.../p.jpg",
             "url": "https://api.impresee.com/MediaServer/g/.../product",
-            "price": "923900"
+            "price": "923900",
             "brand": "MABE"
         },
         {
@@ -111,13 +110,13 @@ In order to reduce the size of the request, clients can send a compressed messag
 1. Add the `Content-Encoding: gzip` header to the request. 
 2. POST to the service the bytes of the `JSON` query message compressed by `GZip` algorithm.
 
-In the case of visual search, a query image with high quality may take several megabytes. Usually, these HQ images can take too long to upload, without bringing any advantage in terms of the quality of the search results. We recommend resizing the image and changing its quality before encoding it to base64. The recommended values are:
+In the case of visual search, a query image with high quality may take several megabytes ans several seconds to upload, without bringing any advantage in terms of the quality of the search results. We recommend resizing the query image and changing its quality before encoding it to base64. The recommended values are:
 * Longest side of 480 pixels.
 * JPEG quality of 75%.
 
 This should result in a filesize between `20KB` to `50KB`.
 
-To obtain good search results the object that is being looked for must be in the center of the image. For a reference see Figure 1. 
+Additionally, in order to obtain good search results the object in the image for must be at the center. For a reference see Figure 1. 
 
 <img src="https://raw.githubusercontent.com/Impresee/public-documentation/master/img/cropped_image.jpg" title="Correct and incorrect inputs" height="150">
 
@@ -128,7 +127,7 @@ Note that this means that images should be **cropped** before searching, so that
 
 # Compressing the response message
 
-Depending on catalog data, the search results message returned by the service can be up to 50 KB or more. In order to reduce the time it takes to download the response, Impresee servers support returning a compressed `JSON`.
+Depending on catalog data, the results message can be several kilobytes long. In order to reduce the time it takes to download the response, Impresee servers support returning a compressed `JSON`.
 
 To compressed the response message you can follow this steps:
 
