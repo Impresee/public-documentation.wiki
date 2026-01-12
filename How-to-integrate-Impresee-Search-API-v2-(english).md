@@ -1,36 +1,36 @@
 **Previous Steps**
 
-You have to install the Impresee app for your platform. We support most popular e-commerce platforms as well as any custom platform. This app will synchronize your catalog data with Impresee's servers.
+You must install the Impresee app for your platform. We support most popular e-commerce platforms, as well as custom platforms. This app will synchronize your catalog data with Impresee’s servers.
 
-You need an Impresee application `UUID` in order to use Impresee's search. This is a unique code, usually between 30 and 40 characters long, that represents your store. You can get this code from Impresee Dashboard or you can ask us to give one for you.
+You need an Impresee application `UUID` in order to use Impresee's search. This is a unique code, usually between 30 and 40 characters long, that represents your store. You can obtain this code from the Impresee Dashboard, or you can ask us to provide one for you.
 
 
-## Search Request
+## Search Request message
 
-Impresee's search is a `REST` service that takes a text and/or a query image and returns the most relevant products from your store in a JSON format. The service can be called by sending a `POST` request to the URL: 
+Impresee's search is a `REST` service that accepts a text query and/or an image query and returns the most relevant products from your store in JSON format. The service can be called by sending a `POST` request to the following URL:
 
 ```
 https://api.impresee.com/ImpreseeSearch/api/v3/search/text/<your_impresee_application_UUID>
 ```
 
-Essentially, the message sent to this endpoint is a `JSON` one of these parameters:
+Essentially, the message sent to this endpoint is a `JSON` object containing one or more of the following fields:
 
-1. `query_text`: The query string to search in products.
-2. `query_image`: A `JSON` object with the query for image search, it must contain the following field:
-       * `image_base64`: Query image encoded in base64 format.
-3. `query_sketch`: A `JSON` object with the query for sketch search, it must contain the following field:
-       * `sketch_base64`: Query image encoded in base64 format.
+1. `query_text`: The text string used to search for products.
+2. `query_image`: A `JSON` object representing an image search query. It must contain the following field:
+       * `image_base64`: The query image encoded in Base64 format.
+3. `query_sketch`: A `JSON` object representing a sketch search query. It must contain the following field:
+       * `sketch_base64`: The sketch image encoded in Base64 format.
 
-You can include two or more search parameters in `JSON` message and the search with intersect all the results, effectively combining text and visual search.
+You may combine two or more search parameters in the `JSON` message. In that case, the search will intersect the results, effectively combining text and visual search.
 
-An example of query JSON for searching by text can be seen below:
+An example of a `JSON` query for searching by text can be seen below:
 ```
 {
     "query_text": "white sneakers" 
 }
 ```
 
-An example of query JSON for visual search:
+Below is an example of a `JSON` query for visual search:
 
 ```
 {
@@ -41,26 +41,26 @@ An example of query JSON for visual search:
 }
 ```
 
-## Response message
+## Search Response message
 
-Once the server has finished the search process it will return a `JSON` with the following fields:
+Once the server has finished processing the search, it returns a `JSON` object with the following fields:
 
 * `impresee_version`: API version.
-* `status`: Exit status of the search process. 0 means that there were no errors, while 1 indicates that an error occurred. 
-* `error_message`: Empty if status value is 0.
+* `status`: Exit status of the search process. A value of `0` means no errors occurred, while `1` indicates that an error occurred.
+* `error_message`: Empty if the `status` value is `0`.
 * `query_id`: Unique id of the search.
 * `total_products`: Total number of products found.
 * `page_size`: Size of each results page.
 * `total_pages`: Total number of product pages.
 * `num_page`: Current page number (starting from 0).
-* `query_text`: The query string used to search products.
-* `query_image`: A `JSON` object with the visual search query:
-      * `image_url`: A URL to download the show the query image.
-* `products`: A `JSON` array of objects, containing the relevant products. The array is ordered by the product's similarity to the query, meaning that the first product is the most similar. Each `JSON` object contains this fields:
-    * `rank`: Position in the result list. A value of 1 indicates that product is the most similar to the query.
-    * `id`: The ID of the product.
-    * `name`: The name of the product.
-    * `image`: URL of the main image of the product.
+* `query_text`: The query string used to search for products.
+* `query_image`: A `JSON` object containing the visual search query:
+      * `image_url`: A URL to download and display the query image.
+* `products`: A `JSON` array of objects containing the relevant products. The array is ordered by product similarity to the query, meaning the first product is the most similar. Each `JSON` object contains the following fields:
+    * `rank`: Position in the results list. A value of `1` indicates that the product is the most similar to the query.
+    * `id`: The product ID.
+    * `name`: The product name.
+    * `image`: URL of the product’s main image.
     * `url`: URL that registers the click and then redirects to the product page.
 
 Figure 3 shows an example of a search result. 
@@ -103,36 +103,33 @@ Figure 3 shows an example of a search result.
 }
 ```
 
-# Compressing the request message
+# Compressing the search request message
 
-In order to reduce the size of the request, clients can send a compressed message by following this steps:
+To reduce the size of the request, clients can send a compressed message by following these steps:
 
 1. Add the `Content-Encoding: gzip` header to the request. 
-2. POST to the service the bytes of the `JSON` query message compressed by `GZip` algorithm.
+2. Send a `POST` request with the bytes of the `JSON` query message compressed using the `GZip` algorithm.
 
-In the case of visual search, a query image with high quality may take several megabytes ans several seconds to upload, without bringing any advantage in terms of the quality of the search results. We recommend resizing the query image and changing its quality before encoding it to base64. The recommended values are:
-* Longest side of 480 pixels.
-* JPEG quality of 75%.
+For visual search, a high-quality query image may take several megabytes and several seconds to upload, without improving the quality of the search results. We recommend resizing the query image and adjusting its quality before encoding it in Base64. The recommended values are:
+* Longest side: 480 pixels.
+* JPEG quality: 75%.
 
-This should result in a filesize between `20KB` to `50KB`.
+This should result in a file size between `20KB` and `50KB`.
 
-Additionally, in order to obtain good search results the object in the image for must be at the center. For a reference see Figure 1. 
+Additionally, to obtain accurate search results, the object in the image should be cropped and centered before searching. For reference, see Figure 1.
 
 <img src="https://raw.githubusercontent.com/Impresee/public-documentation/master/img/cropped_image.jpg" title="Correct and incorrect inputs" height="150">
 
 _Figure 1: Representation of how an incorrect and correct input looks like_
 
-Note that this means that images should be **cropped** before searching, so that they mostly consider the object of interest.
+# Compressing the search response message
 
+Depending on the catalog data, the response message can be several kilobytes in size. To reduce download time, Impresee servers support returning a compressed `JSON` response.
 
-# Compressing the response message
+To compress the response message, follow these steps:
 
-Depending on catalog data, the results message can be several kilobytes long. In order to reduce the time it takes to download the response, Impresee servers support returning a compressed `JSON`.
+1. Request the server to compress the search result by adding an `Accept-Encoding: gzip` header to your search request. Note that the server may choose not to compress the `JSON` if it is too small.
 
-To compressed the response message you can follow this steps:
-
-1. Ask the server to compress the search result by adding an `Accept-Encoding: gzip` header to the search request. Note that the server may decide not to compress the `JSON` if it is too small.
-
-2. Download the response message from the server and check whether it contains the 
-`Content-Encoding: gzip` header or not. If it does, the body has been compressed with the `GZip` algorithm and you need to uncompress it in order to read it. If it does not contain the header, then the result is in plain text.
+2. When downloading the response, check whether it contains the
+`Content-Encoding: gzip` header. If it does, the body has been compressed using the `GZip` algorithm, and you will need to decompress it to read the contents. If the header is not present, the response is in plain text.
 
